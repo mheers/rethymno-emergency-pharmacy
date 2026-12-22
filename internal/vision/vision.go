@@ -448,12 +448,14 @@ func (p *Processor) segmentBands(img gocv.Mat) ([]Column, []int) {
 	rect := p.documentRect(img)
 	bw := p.binaryInverted(img)
 	defer bw.Close()
-	// A closely spaced pair of rules separates successive header rows.
+	// A closely spaced pair of rules separates successive header rows. The
+	// pair is 1.3-1.5% of the table height apart, the next closest rules 5.9%.
+	maxGap, minBand := 0.03*float64(rect.Dy()), 0.05*float64(rect.Dy())
 	ys := linePositions(bw, false, float64(rect.Dx())*p.Config.GridLineMinLen)
 	var ends []int
 	start := rect.Min.Y
 	for i, y := range ys {
-		if i > 0 && y-ys[i-1] < 30 && ys[i-1]-start > 50 && rect.Max.Y-y > 50 {
+		if i > 0 && float64(y-ys[i-1]) < maxGap && float64(ys[i-1]-start) > minBand && float64(rect.Max.Y-y) > minBand {
 			start = (y + ys[i-1]) / 2
 			ends = append(ends, start)
 		}
