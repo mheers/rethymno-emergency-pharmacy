@@ -114,7 +114,20 @@ func (p *Pipeline) Run(img gocv.Mat, opts Options) (*Result, error) {
 	t1 = time.Now()
 
 	// ---- layout ----
-	doc := layout.Reconstruct(columnRects(proc.Columns), toLayoutLines(lines))
+	doc := layout.Reconstruct(columnRects(proc), toLayoutLines(lines))
+	bands := make(map[int]int)
+	for _, col := range doc.Columns {
+		y := col.Rect.Min.Y
+		if bands[y] == 0 {
+			bands[y] = len(bands) + 1
+		}
+		if len(col.Days) != 1 {
+			CloseProcessed(proc)
+			err := fmt.Errorf("band %d: expected one header date at x=%d, found %d", bands[y], col.Rect.Min.X, len(col.Days))
+			p.Log.Printf("parse warning: %v", err)
+			return nil, err
+		}
+	}
 	res.Timings.Layout = time.Since(t1)
 	t1 = time.Now()
 
@@ -245,10 +258,19 @@ func filterByColumns(lines []ocr.OCRLine, cols []vision.Column) []ocr.OCRLine {
 	return out
 }
 
-func columnRects(cols []vision.Column) []layout.ColumnRect {
-	out := make([]layout.ColumnRect, 0, len(cols))
-	for _, c := range cols {
-		out = append(out, layout.ColumnRect{Index: c.Index, Rect: c.Rect})
+func columnRects(proc *vision.ProcessedSchedule) []layout.ColumnRect {
+	var out []layout.ColumnRect
+	for _, c := range proc.Columns {
+		if len(proc.BandEnds) == 0 {
+			out = append(out, layout.ColumnRect{Index: c.Index, Rect: c.Rect})
+			continue
+		}
+		r := c.Rect
+		for _, end := range proc.BandEnds {
+			r.Max.Y = end
+			out = append(out, layout.ColumnRect{Index: len(out), Rect: r})
+			r.Min.Y = end
+		}
 	}
 	return out
 }

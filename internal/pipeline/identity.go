@@ -3,6 +3,7 @@ package pipeline
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/mheers/rethymno-emergency-pharmacy/internal/adjudicate"
 	"github.com/mheers/rethymno-emergency-pharmacy/internal/normalize"
@@ -20,7 +21,7 @@ type IdentityJudge interface {
 
 // CatalogFill is the outcome of a judged catalog fill. Picks records the
 // catalog entry used for every pharmacy whose phone number matched several
-// entries while judging was enabled, keyed by pharmacyKey; pass it to
+// entries and was resolved by the judge or OCR surname, keyed by pharmacyKey; pass it to
 // ValidateResultWithPicks so validation checks the same entry.
 type CatalogFill struct {
 	Filled   int
@@ -49,9 +50,22 @@ func FillFromCatalogJudged(ctx context.Context, sched *parse.Schedule, refs []va
 				ph := &sched.Days[i].Shifts[j].Pharmacies[k]
 				candidates := byPhone[normalize.DigitsOnly(ph.Phone)]
 				if len(candidates) == 0 {
+					// Correct only the printed surname, never import contact
+					// details from a catalog entry with a different phone.
+					if ref, ok := ocrSurname(ph.Name, refs); ok {
+						surname, _, _ := strings.Cut(ref.Name, " ")
+						ph.Name = strings.ToUpper(normalize.NormalizeGreek(surname))
+					}
 					continue
 				}
 				ref := chooseCatalogReference(ph, candidates)
+				surnamePick := false
+				if len(candidates) > 1 {
+					if match, ok := ocrSurname(ph.Name, candidates); ok {
+						ref = match
+						surnamePick = true
+					}
+				}
 				judged := judge != nil && len(candidates) > 1
 				if judged {
 					index, warning := judgeCatalogIdentity(ctx, judge, cfg, *ph, candidates)
@@ -70,13 +84,34 @@ func FillFromCatalogJudged(ctx context.Context, sched *parse.Schedule, refs []va
 				if applyCatalogReference(ph, ref) {
 					fill.Filled++
 				}
-				if judged {
+				if judged || surnamePick {
 					fill.Picks[pharmacyKey(ph.Phone, ph.Name)] = ref
 				}
 			}
 		}
 	}
 	return fill
+}
+
+// A mixed-script OCR surname can distinguish even practices sharing
+// both a phone and an address. Require an unambiguous near-exact token.
+func ocrSurname(name string, refs []validate.Reference) (validate.Reference, bool) {
+	token, _, _ := strings.Cut(name, " ")
+	key := normalize.ToGreekUppercase(token)
+	var match validate.Reference
+	if token == key || len([]rune(key)) < 8 {
+		return match, false
+	}
+	for _, ref := range refs {
+		surname, _, _ := strings.Cut(ref.Name, " ")
+		if normalize.Similarity(key, normalize.NormalizeGreek(surname)) >= 0.95 {
+			if match.Name != "" {
+				return validate.Reference{}, false
+			}
+			match = ref
+		}
+	}
+	return match, match.Name != ""
 }
 
 // judgeCatalogIdentity evaluates one ambiguous pharmacy. It returns the
