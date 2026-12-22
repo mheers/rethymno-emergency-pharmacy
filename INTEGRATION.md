@@ -221,9 +221,15 @@ reference catalog entry when the OCR phone matched a catalog pharmacy that
 carries Places API enrichment. Fields inside it use the raw provider values:
 `day` in `periods` uses Google numbering (0 = Sunday), `weekday_descriptions`
 are the provider's localized strings, and `photos[].base64` is a small
-thumbnail. The block is absent for unmatched pharmacies and for catalog
-entries that have no Google listing; `lat`/`lon` on the pharmacy itself are
-the catalog coordinates (Google-corrected when enrichment exists).
+thumbnail. Only `place_id` is always present in the block; an entry may carry
+nothing but `place_id` and `google_maps_url`. The block is absent for unmatched
+pharmacies and for catalog entries whose Google listing is not confirmed.
+
+`lat`/`lon` on the pharmacy itself are the catalog coordinates. With a `google`
+block they are the position of that Google place at the time of the last lookup.
+**Without one they are approximate**: a street or village position from
+OpenStreetMap that can be several hundred metres off and can be shared by
+several pharmacies.
 
 Consumers should treat `warnings` as actionable: a schedule with unresolved
 entries still parses, but the listed pharmacies are not catalog-verified.
@@ -390,7 +396,7 @@ response JSON gains additive warnings only.
 | Route | Behavior |
 |---|---|
 | `GET /healthz` | `200 {"ok":true}` — no pipeline work; for orchestrator probes |
-| `GET /catalog` | the embedded golden pharmacy catalog (all reference entries, each with Google-corrected `lat`/`lon` and optional Places enrichment) — served as immutable JSON with a content `ETag`; consumers pull it daily and refetch only when it changes |
+| `GET /catalog` | the embedded golden pharmacy catalog (all reference entries, each with `lat`/`lon` and optional Places enrichment; the position is approximate for entries without a `google` block, see §1.5) — served as immutable JSON with a content `ETag`; consumers pull it daily and refetch only when it changes |
 | `GET /schedule/current` | the week covering today: fetch fskriti.gr → parse → validate |
 | `GET /schedule/week?date=DD/MM/YYYY` | the schedule week containing `date` (ISO `YYYY-MM-DD` also accepted) |
 | `GET /schedule/image?sha256=...` | replay a previously served result by `image_sha256` (last 20 cached) |
@@ -442,8 +448,8 @@ curl -fsS -F image=@schedule.jpg localhost:8080/parse | jq '.schedule.city'
 **Golden catalog** (`GET /catalog`): the response is the JSON array of
 reference catalog entries (`name`, `address`, `phone`, `name_latin`,
 `address_latin`, `lat`, `lon`, and optional `google` enrichment). It is the
-single authoritative list of Rethymno pharmacies with Google-corrected
-coordinates; consumers that need a full pharmacy directory (not just the
+single authoritative list of Rethymno pharmacies. Coordinates are confirmed
+only for entries with a `google` block (§1.5); consumers that need a full pharmacy directory (not just the
 weekly rotation) should pull it once a day and rely on the `ETag` to skip
 unchanged refetches.
 

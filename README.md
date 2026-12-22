@@ -26,9 +26,9 @@ image → OpenCV preprocessing → PP-OCRv6 (ONNX Runtime) → layout → parse 
   pharmacy entries: name, address, phone, per-entry OCR confidence.
 - Validates the result against the municipality's official pharmacy catalog
   (73 entries, embedded in the binary) and emits warnings for unknown matches.
-- **Enriches matched pharmacies** with the Google Places catalog block
-  (corrected coordinates, contact details, opening hours, base64 photo
-  thumbnails) when the reference catalog carries it.
+- **Enriches matched pharmacies** with the Google Places catalog block (place
+  ID and Maps URL; for some entries also contact details, opening hours and
+  base64 photo thumbnails) when the reference catalog carries it.
 - Outputs deterministic JSON: stable key order, embedded image SHA-256 and
   per-stage timing.
 
@@ -255,6 +255,7 @@ host binary must expose an `ocr-worker` subcommand (see above), or set
 
 ```
 cmd/rethymno-emergency-pharmacy/     CLI (ingest, parse, inspect, benchmark, serve)
+cmd/lookup-places/                   Google Places lookup of the reference catalog (proposal, review list, apply)
 cmd/merge-golden/                    one-off merge of the Google-enriched golden catalog into the reference
 internal/adjudicate/  TypeSafe System One judgments (jev-go SDK), decision cache
 internal/server/      internal HTTP API: TTL cache, midnight refresh
@@ -297,11 +298,37 @@ scripts/bootstrap.sh  pinned, SHA-verified model/ORT downloads
 - Weekly schedule image: [fskriti.gr](https://fskriti.gr/εφημερίες-φαρμακείων-ρεθύμνου/)
 - Structured duty page (cross-check): [rethymno.gr](https://www.rethymno.gr/information-services/pharmacies/pharmacies.html)
 - Pharmacy catalog (validation dictionary): [rethymno.gr](https://www.rethymno.gr/guide/pharmacies)
-- Google Places enrichment: merged once into the reference catalog with
-  `go run ./cmd/merge-golden -judge-strict -golden <path-to-catalog/pharmacies.json>`
-  (the golden catalog is produced by the expat-map-guide enrichment workflow
-  and is not part of this repository). Adjudication is on by default; strict
-  mode refuses to write while curator decisions or fallbacks are unresolved.
+- Google Places positions: looked up on demand with `cmd/lookup-places` (see
+  below) and stored in the reference catalog. There is no scheduled refresh: a
+  pharmacy that moves stays wrong until the lookup is run again.
+- `cmd/merge-golden` did the August 2026 enrichment of 13 entries. The
+  expat-map-guide workflow that produced its input was deleted on 2026-08-18.
+
+### Correcting the catalog positions
+
+The command is plain Go and needs neither OpenCV nor ONNX Runtime.
+
+```sh
+# 1. Look every entry up. The catalog is not touched.
+#    GOOGLE_PLACES_API_KEY must be set in the environment; there is no flag for it.
+go run ./cmd/lookup-places -out /tmp/lookup
+
+# 2. Go through /tmp/lookup/review.md. For each entry that needs a decision, set
+#    "approved_place_id" in /tmp/lookup/proposal.json to the confirmed candidate,
+#    or leave it empty to keep the entry as it is.
+
+# 3. Write the accepted and approved places to both catalog copies.
+go run ./cmd/lookup-places -apply /tmp/lookup/proposal.json
+```
+
+An entry costs one request (its phone number), or two when that finds no place
+with the number and its name is searched as well. `-max-requests` caps the run
+(default 150). A match is accepted only when exactly one place has the catalog
+phone number, lies in the Rethymno region, is not permanently closed, is at most
+1 km from the old position, and no other catalog entry has the same number.
+Everything else goes to the review list, including an entry that already has a
+place ID and that Google now lists elsewhere. Google's address is shown there as
+a hint; the catalog keeps its own. Step 3 can be repeated as answers come in.
 
 ## License
 
