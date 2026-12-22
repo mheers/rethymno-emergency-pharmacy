@@ -448,10 +448,12 @@ func (p *Processor) segmentBands(img gocv.Mat) ([]Column, []int) {
 	rect := p.documentRect(img)
 	bw := p.binaryInverted(img)
 	defer bw.Close()
+	rules := p.ruleMask(img, rect.Dy()/100)
+	defer rules.Close()
 	// A closely spaced pair of rules separates successive header rows. The
 	// pair is 1.3-1.5% of the table height apart, the next closest rules 5.9%.
 	maxGap, minBand := 0.03*float64(rect.Dy()), 0.05*float64(rect.Dy())
-	ys := linePositions(bw, false, float64(rect.Dx())*p.Config.GridLineMinLen)
+	ys := linePositions(rules, false, float64(rect.Dx())*p.Config.GridLineMinLen)
 	var ends []int
 	start := rect.Min.Y
 	for i, y := range ys {
@@ -494,6 +496,19 @@ func (p *Processor) segmentBands(img gocv.Mat) ([]Column, []int) {
 		cols[i].Index = i
 	}
 	return cols, nil
+}
+
+// ruleMask marks dark strokes thinner than size by their contrast with the
+// surroundings. A downscaled hairline smears over two rows and turns lighter
+// than the global Otsu threshold, but stays darker than its neighbours.
+func (p *Processor) ruleMask(img gocv.Mat, size int) gocv.Mat {
+	mask := p.grayscale(img)
+	size = max(size, 3)
+	kernel := gocv.GetStructuringElement(gocv.MorphRect, image.Pt(size, size))
+	defer kernel.Close()
+	gocv.MorphologyEx(mask, &mask, gocv.MorphBlackhat, kernel)
+	gocv.Threshold(mask, &mask, 25, 255, gocv.ThresholdBinary)
+	return mask
 }
 
 // linePositions finds 1px-thick line positions by counting dark pixels per
