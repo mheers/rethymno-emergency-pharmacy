@@ -484,7 +484,10 @@ func chooseCatalogReference(ph *parse.Pharmacy, refs []validate.Reference) valid
 	best := refs[0]
 	bestScore := -1.0
 	for _, ref := range refs {
-		score := nameSimilarity(ph.Name, strings.ToUpper(normalize.NormalizeGreek(ref.Name)))
+		score := 0.0
+		for _, name := range ref.Names() {
+			score = max(score, nameSimilarity(ph.Name, strings.ToUpper(normalize.NormalizeGreek(name))))
+		}
 		if addressScore := normalize.Similarity(
 			normalize.GreekToLatin(ph.Address),
 			normalize.GreekToLatin(ref.Address),

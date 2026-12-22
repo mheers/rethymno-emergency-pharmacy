@@ -20,18 +20,26 @@ var ReferenceJSON []byte
 
 // Reference is one catalog entry.
 type Reference struct {
-	Name       string  `json:"name"`
-	Address    string  `json:"address"`
-	Phone      string  `json:"phone"`
-	NameLat    string  `json:"name_latin,omitempty"`
-	AddressLat string  `json:"address_latin,omitempty"`
-	Lat        float64 `json:"lat,omitempty"`
-	Lon        float64 `json:"lon,omitempty"`
+	Name string `json:"name"`
+	// Aliases are further names of the same shop. A duty sheet that prints
+	// one of them means this entry.
+	Aliases    []string `json:"aliases,omitempty"`
+	Address    string   `json:"address"`
+	Phone      string   `json:"phone"`
+	NameLat    string   `json:"name_latin,omitempty"`
+	AddressLat string   `json:"address_latin,omitempty"`
+	Lat        float64  `json:"lat,omitempty"`
+	Lon        float64  `json:"lon,omitempty"`
 
 	// Google carries the optional Places API enrichment (corrected
 	// coordinates, contact details, opening hours, photos). It is absent
 	// for pharmacies without a Google listing.
 	Google *GoogleDetails `json:"google,omitempty"`
+}
+
+// Names returns the entry's own name followed by its aliases.
+func (r Reference) Names() []string {
+	return append([]string{r.Name}, r.Aliases...)
 }
 
 // GoogleDetails is the Places API enrichment attached to a catalog entry.
@@ -146,21 +154,47 @@ func NewValidator(refs []Reference) *Validator {
 		for _, digits := range normalize.Phones(r.Phone) {
 			v.ByPhone[digits] = append(v.ByPhone[digits], r)
 		}
-		key := catalogNameKey(r.Name)
-		if key != "" {
-			if _, ok := v.ByName[key]; !ok {
-				v.ByName[key] = r
+		for _, name := range r.Names() {
+			key := catalogNameKey(name)
+			if key != "" {
+				if _, ok := v.ByName[key]; !ok {
+					v.ByName[key] = r
+				}
 			}
 		}
 	}
 	return v
 }
 
-// LoadReference loads catalog entries from JSON.
+// FindName returns the entry with this name or alias, ignoring case, accents,
+// spaces, dashes, dots and the Latin look-alike letters OCR mixes in.
+func (v *Validator) FindName(name string) (Reference, bool) {
+	ref, ok := v.ByName[catalogNameKey(normalize.ToGreekUppercase(name))]
+	return ref, ok
+}
+
+// LoadReference loads catalog entries from JSON. It refuses an alias that does
+// not lead to exactly one entry.
 func LoadReference(data []byte) ([]Reference, error) {
 	var refs []Reference
 	if err := json.Unmarshal(data, &refs); err != nil {
 		return nil, fmt.Errorf("validate: parse reference: %w", err)
+	}
+	owner := map[string]string{}
+	for _, ref := range refs {
+		owner[catalogNameKey(ref.Name)] = ref.Name
+	}
+	for _, ref := range refs {
+		for _, alias := range ref.Aliases {
+			key := catalogNameKey(alias)
+			if key == "" {
+				return nil, fmt.Errorf("validate: %s has an empty alias", ref.Name)
+			}
+			if other, taken := owner[key]; taken {
+				return nil, fmt.Errorf("validate: alias %s of %s already names %s", alias, ref.Name, other)
+			}
+			owner[key] = ref.Name
+		}
 	}
 	return refs, nil
 }
@@ -197,11 +231,26 @@ func (v *Validator) ValidatePharmacyWithReference(name, address, phone string, p
 			ref = *preferred
 		}
 		res.CatalogMatch = &ref
-		sim := normalize.Similarity(normalize.GreekToLatin(name), normalize.GreekToLatin(ref.Name))
+		sim := 0.0
+		for _, known := range ref.Names() {
+			sim = max(sim, normalize.Similarity(normalize.GreekToLatin(name), normalize.GreekToLatin(known)))
+		}
 		if sim < 0.45 && name != "" {
 			res.Discrepancy = fmt.Sprintf("name mismatch with catalog (%s vs %s)", name, ref.Name)
 		}
-	} else if phone != "" {
+	} else if phone == "" {
+		// The parser leaves an unreadable phone empty. Only the exact name or
+		// the caller's match counts then: similarity is too generous without a
+		// second signal.
+		ref, ok := v.FindName(name)
+		if preferred != nil {
+			ref, ok = *preferred, true
+		}
+		if ok {
+			res.CatalogMatch = &ref
+			res.Discrepancy = fmt.Sprintf("no readable phone for %s (catalog: %s %s)", name, ref.Name, ref.Phone)
+		}
+	} else {
 		// phone valid but unknown: search by name similarity
 		key := catalogNameKey(name)
 		if key != "" {
@@ -283,19 +332,19 @@ func ChoosePhoneReference(name, address string, refs []Reference) Reference {
 	return best
 }
 
-// nameSimilarity compares OCR name against a catalog reference using
-// Greeklish-transliterated similarity.
+// nameSimilarity compares OCR name against the closest name of a catalog
+// reference using Greeklish-transliterated similarity.
 func nameSimilarity(key string, ref Reference) float64 {
-	k := catalogNameKey(ref.Name)
-	if k == "" {
-		return 0
+	best := 0.0
+	for _, name := range ref.Names() {
+		k := catalogNameKey(name)
+		if k == "" {
+			continue
+		}
+		// also compare raw (name may already be Latin from OCR)
+		best = max(best,
+			normalize.Similarity(normalize.GreekToLatin(key), normalize.GreekToLatin(k)),
+			normalize.Similarity(key, k))
 	}
-	a := normalize.GreekToLatin(key)
-	b := normalize.GreekToLatin(k)
-	s := normalize.Similarity(a, b)
-	// also compare raw (name may already be Latin from OCR)
-	if s2 := normalize.Similarity(key, k); s2 > s {
-		s = s2
-	}
-	return s
+	return best
 }

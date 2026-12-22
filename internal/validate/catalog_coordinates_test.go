@@ -23,11 +23,6 @@ var withoutGoogleListing = map[string]string{
 	"Κάρταλης Νικόλαος":       noUsableListing,
 	"Μαγγανιώτης Σταμάτης":    noUsableListing,
 	"Χατζιδάκης Επαμεινώνδας": noUsableListing,
-
-	"Βανδώρου Άννα":          "shares the shop and Google listing of Πρινιωτάκης Ηλίας - Παναγιώτης",
-	"Βαρούχα - Αναγνωστάκης": "shares the shop and Google listing of Καλαφατάκη Ελένη - Γεωργία",
-	"Δαμβακεράκης":           "shares the shop and Google listing of Τσιομπίκας Γρηγόριος",
-	"Περιστεράκη Τερέζα":     "shares the shop and Google listing of Μπροκαλάκη Ζαχαρένια",
 }
 
 func loadCatalog(t *testing.T) []Reference {

@@ -17,7 +17,7 @@ a perfect candidate for automation.
 This project is that automation: a Go library with a thin CLI that downloads the image,
 preprocesses it with OpenCV (GoCV), OCRs it with **PP-OCRv6** running on **ONNX Runtime**
 (embedded in the binary), reconstructs the table layout, parses the domain entries,
-validates them against the municipality's official pharmacy catalog (73 entries, now
+validates them against the municipality's official pharmacy catalog (69 entries, now
 enriched with Latin transliterations and lat/lon), and emits deterministic JSON. No
 database — the surface is a library, a CLI, and an optional internal HTTP API with a
 daily-refreshed cache.

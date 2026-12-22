@@ -310,13 +310,19 @@ func variantOnlyNames(name string) []string {
 	return out
 }
 
+// refsWithPhone returns one reference per name on the phone number. The
+// experiments were measured when the catalog listed the four shared shops
+// twice; expat#736 made the second entry an alias of the first.
 func refsWithPhone(t *testing.T, refs []validate.Reference, phone string) []validate.Reference {
 	t.Helper()
 	var out []validate.Reference
 	for _, r := range refs {
 		for _, p := range normalize.Phones(r.Phone) {
 			if p == phone {
-				out = append(out, r)
+				for _, name := range r.Names() {
+					r.Name = name
+					out = append(out, r)
+				}
 				break
 			}
 		}

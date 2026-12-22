@@ -144,8 +144,8 @@ func TestReferenceLoad(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(refs) < 70 {
-		t.Errorf("expected 70+ reference pharmacies, got %d", len(refs))
+	if len(refs) < 60 {
+		t.Errorf("expected 60+ reference pharmacies, got %d", len(refs))
 	}
 	// every reference has a plausible phone
 	withPhone := 0

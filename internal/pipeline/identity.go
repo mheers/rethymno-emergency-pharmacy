@@ -3,6 +3,7 @@ package pipeline
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/mheers/rethymno-emergency-pharmacy/internal/adjudicate"
@@ -21,7 +22,8 @@ type IdentityJudge interface {
 
 // CatalogFill is the outcome of a judged catalog fill. Picks records the
 // catalog entry used for every pharmacy whose phone number matched several
-// entries and was resolved by the judge or OCR surname, keyed by pharmacyKey; pass it to
+// entries and was resolved by the judge or OCR surname, or that has no readable
+// phone and was resolved by its name, keyed by pharmacyKey; pass it to
 // ValidateResultWithPicks so validation checks the same entry.
 type CatalogFill struct {
 	Filled   int
@@ -43,6 +45,7 @@ func pharmacyKey(phone, name string) string {
 // the JSON schema does not change.
 func FillFromCatalogJudged(ctx context.Context, sched *parse.Schedule, refs []validate.Reference, judge IdentityJudge, cfg adjudicate.IdentityConfig) CatalogFill {
 	byPhone := catalogByPhone(refs)
+	names := validate.NewValidator(refs)
 	fill := CatalogFill{Picks: map[string]validate.Reference{}}
 	for i := range sched.Days {
 		for j := range sched.Days[i].Shifts {
@@ -50,11 +53,19 @@ func FillFromCatalogJudged(ctx context.Context, sched *parse.Schedule, refs []va
 				ph := &sched.Days[i].Shifts[j].Pharmacies[k]
 				candidates := byPhone[normalize.DigitsOnly(ph.Phone)]
 				if len(candidates) == 0 {
-					// Correct only the printed surname, never import contact
+					// Correct only the printed name, never import contact
 					// details from a catalog entry with a different phone.
-					if ref, ok := ocrSurname(ph.Name, refs); ok {
-						surname, _, _ := strings.Cut(ref.Name, " ")
-						ph.Name = strings.ToUpper(normalize.NormalizeGreek(surname))
+					ref, ok := names.FindName(ph.Name)
+					shown := ref.Name
+					if !ok {
+						ref, ok = ocrSurname(ph.Name, refs)
+						shown, _, _ = strings.Cut(ref.Name, " ")
+					}
+					if ok {
+						ph.Name = strings.ToUpper(normalize.NormalizeGreek(shown))
+						if ph.Phone == "" {
+							fill.Picks[pharmacyKey(ph.Phone, ph.Name)] = ref
+						}
 					}
 					continue
 				}
@@ -73,7 +84,7 @@ func FillFromCatalogJudged(ctx context.Context, sched *parse.Schedule, refs []va
 						fill.Warnings = append(fill.Warnings, warning)
 					}
 					if index >= 0 {
-						if picked := candidates[index]; picked != ref {
+						if picked := candidates[index]; picked.Name != ref.Name {
 							fill.Warnings = append(fill.Warnings, fmt.Sprintf(
 								"phone %s matches several catalog entries; adjudicator selected %s instead of the similarity pick %s",
 								ph.Phone, picked.Name, ref.Name))
@@ -103,8 +114,10 @@ func ocrSurname(name string, refs []validate.Reference) (validate.Reference, boo
 		return match, false
 	}
 	for _, ref := range refs {
-		surname, _, _ := strings.Cut(ref.Name, " ")
-		if normalize.Similarity(key, normalize.NormalizeGreek(surname)) >= 0.95 {
+		if slices.ContainsFunc(ref.Names(), func(known string) bool {
+			surname, _, _ := strings.Cut(known, " ")
+			return normalize.Similarity(key, normalize.NormalizeGreek(surname)) >= 0.95
+		}) {
 			if match.Name != "" {
 				return validate.Reference{}, false
 			}
@@ -129,7 +142,7 @@ func judgeCatalogIdentity(ctx context.Context, judge IdentityJudge, cfg adjudica
 	}
 	for i, c := range candidates {
 		ids[i] = fmt.Sprintf("c%d", i)
-		group.Candidates[i] = adjudicate.IdentityCandidate{ID: ids[i], Name: c.Name, Address: c.Address}
+		group.Candidates[i] = adjudicate.IdentityCandidate{ID: ids[i], Name: strings.Join(c.Names(), " / "), Address: c.Address}
 	}
 
 	verdicts, err := judge.AdjudicateIdentity(ctx, []adjudicate.IdentityGroup{group}, cfg)
