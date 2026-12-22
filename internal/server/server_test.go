@@ -124,8 +124,8 @@ func TestCatalog(t *testing.T) {
 	if err := json.Unmarshal(rr.Body.Bytes(), &entries); err != nil {
 		t.Fatalf("catalog JSON: %v", err)
 	}
-	if len(entries) < 10 {
-		t.Fatalf("catalog has %d entries, want >= 10", len(entries))
+	if len(entries) != 69 { // one per shop (expat#736)
+		t.Fatalf("catalog has %d entries, want 69", len(entries))
 	}
 	for _, entry := range entries {
 		if entry.Name == "" {

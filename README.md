@@ -25,7 +25,7 @@ image → OpenCV preprocessing → PP-OCRv6 (ONNX Runtime) → layout → parse 
 - Parses each day's two duty shifts (`08:00–21:00` and `21:00–08:00`) into
   pharmacy entries: name, address, phone, per-entry OCR confidence.
 - Validates the result against the municipality's official pharmacy catalog
-  (73 entries, embedded in the binary) and emits warnings for unknown matches.
+  (69 entries, one per shop, embedded in the binary) and emits warnings for unknown matches.
 - **Enriches matched pharmacies** with the Google Places catalog block (place
   ID and Maps URL; for some entries also contact details, opening hours and
   base64 photo thumbnails) when the reference catalog carries it.
@@ -118,11 +118,12 @@ Flags:
 
 ### Optional: TypeSafe System One adjudication
 
-When a phone number matches several catalog entries (four numbers in the
-Rethymno catalog are two pharmacies on one line), the similarity matcher
+The catalog has one entry per shop, and today no two entries share a phone
+number: a shop listed under two names carries the second one in `aliases`. If a
+phone number does match several catalog entries, the similarity matcher
 scores `max(name, address)`: an exact address match to one twin overrides the
-other twin's name evidence, and two of the four pairs share an identical
-address, where the tie-break decides and the OCR name is never consulted — the
+other twin's name evidence, and with an identical address the tie-break decides
+and the OCR name is never consulted — the
 wrong pharmacy's name, coordinates and Google data can be filled silently.
 With `--judge` (or
 `ClientConfig.IdentityJudge`), TypeSafe System One reads the OCR name and
@@ -303,6 +304,19 @@ scripts/bootstrap.sh  pinned, SHA-verified model/ORT downloads
   pharmacy that moves stays wrong until the lookup is run again.
 - `cmd/merge-golden` did the August 2026 enrichment of 13 entries. The
   expat-map-guide workflow that produced its input was deleted on 2026-08-18.
+
+### Shops with two names
+
+A shop that the municipality lists under two names is one entry. The second name
+goes into its optional `aliases` list, and a duty sheet that prints it resolves
+to that entry, which is also the name shown:
+
+```json
+{ "name": "Τσιομπίκας Γρηγόριος", "aliases": ["Δαμβακεράκης"], "phone": "28310 54706" }
+```
+
+An alias that equals another name or alias in the catalog makes the catalog fail
+to load.
 
 ### Correcting the catalog positions
 

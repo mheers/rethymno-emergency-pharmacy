@@ -73,6 +73,10 @@ catalog entry or reports a probability that code turns into a warning.
 
 ### A. Catalog identity adjudication (runtime, opt-in) — highest value
 
+> **Update 2026-12-22 (expat#736):** each pair below turned out to be one shop. The
+> second name is now an alias of the first entry, the catalog has 69 entries, and
+> no phone resolves to two of them. The section describes the catalog as measured.
+
 **Today.** A phone lookup can return several catalog entries. Four of the 73
 catalog numbers resolve to two entries each; every pair shares the phone and an
 identical or near-identical address (renamed or successor businesses at the

@@ -51,7 +51,7 @@ These apply to every surface; they are the result of hard-won debugging
 6. **TypeSafe adjudication is opt-in and off by default.** When enabled
    (`--judge`, or `ClientConfig.IdentityJudge` / `ClientConfig.PlausibilityJudge`),
    OCR text is sent to `api.typesafe.ai` for the phone numbers that match
-   several catalog entries (identity selection) and for entries whose phone
+   several catalog entries (identity selection; none in the current catalog) and for entries whose phone
    matches no catalog entry (warnings-only plausibility verification); each
    decision is recorded in a cache file, and determinism is preserved because
    later runs reuse the recorded decision. `TYPESAFE_API_KEY` is required; the
@@ -230,6 +230,12 @@ block they are the position of that Google place at the time of the last lookup.
 **Without one they are approximate**: a street or village position from
 OpenStreetMap that can be several hundred metres off and can be shared by
 several pharmacies.
+
+`validations[].validation.catalog_match` is the matched catalog entry as in
+`GET /catalog` (§4.3), including its optional `aliases`. A sheet entry without a
+readable phone is matched by its exact name or alias only: it gets a
+`catalog_match` and a warning, while `phone`, `lat`/`lon` and `google` on the
+pharmacy stay empty.
 
 Consumers should treat `warnings` as actionable: a schedule with unresolved
 entries still parses, but the listed pharmacies are not catalog-verified.
@@ -445,10 +451,14 @@ curl -fsS -H 'If-None-Match: "0eb319b1..."' localhost:8080/schedule/current
 curl -fsS -F image=@schedule.jpg localhost:8080/parse | jq '.schedule.city'
 ```
 
-**Golden catalog** (`GET /catalog`): the response is the JSON array of
+**Golden catalog** (`GET /catalog`): the response is the JSON array of the 69
 reference catalog entries (`name`, `address`, `phone`, `name_latin`,
-`address_latin`, `lat`, `lon`, and optional `google` enrichment). It is the
-single authoritative list of Rethymno pharmacies. Coordinates are confirmed
+`address_latin`, `lat`, `lon`, and optional `aliases` and `google` enrichment).
+It is the single authoritative list of Rethymno pharmacies, one entry per shop:
+no two entries share a phone number or a Google place ID. `aliases` is an array
+of further names of the same shop (`"aliases": ["Δαμβακεράκης"]`), present only
+where there is one. The schedule shows the entry's `name` when a duty sheet
+prints an alias. Coordinates are confirmed
 only for entries with a `google` block (§1.5); consumers that need a full pharmacy directory (not just the
 weekly rotation) should pull it once a day and rely on the `ETag` to skip
 unchanged refetches.

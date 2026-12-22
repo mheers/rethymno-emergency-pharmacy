@@ -217,3 +217,98 @@ func TestFillFromCatalogJudgedNilJudgeMatchesDeterministic(t *testing.T) {
 		t.Errorf("nil judge changed behavior:\n got %+v\nwant %+v", b, a)
 	}
 }
+
+// A sheet that prints a shop's second name shows the entry that stays, with
+// its address, position and Google listing (expat#736).
+func TestFillFromCatalogSecondNameShowsTheShop(t *testing.T) {
+	refs, err := validate.LoadReference(validate.ReferenceJSON)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct{ printed, phone, name, address, placeID string }{
+		{"ΒΑΝΔΩΡΟΥ ΑΝΝΑ", "2831027264", "ΠΡΙΝΙΩΤΑΚΗΣ ΗΛΙΑΣ - ΠΑΝΑΓΙΩΤΗΣ", "Λ. ΚΟΥΝΤΟΥΡΙΩΤΟΥ 81", "ChIJKZsJ2DN1mxQRbIgRcMYUd9g"},
+		{"ΔΑΜΒΑΚΕΡΑΚΗΣ", "2831054706", "ΤΣΙΟΜΠΙΚΑΣ ΓΡΗΓΟΡΙΟΣ", "ΕΜΜ. ΠΑΧΛΑ 33 ΠΕΡΙΒΟΛΙΑ", "ChIJj1jdmRV1mxQRMBPWHIUESOo"},
+		{"ΠΕΡΙΣΤΕΡΑΚΗ ΤΕΡΕΖΑ", "2831025123", "ΜΠΡΟΚΑΛΑΚΗ ΖΑΧΑΡΕΝΙΑ", "ΚΟΥΜΟΥΝΔΟΥΡΟΥ 2", "ChIJ-9SlSqZ1mxQRWEWnnGV5f_8"},
+		{"ΒΑΡΟΥΧΑ - ΑΝΑΓΝΩΣΤΑΚΗΣ", "2831055212", "ΚΑΛΑΦΑΤΑΚΗ ΕΛΕΝΗ - ΓΕΩΡΓΙΑ", "ΔΗΜΗΤΡΑΚΑΚΗ 21", "ChIJXTlmLKZ1mxQRQgZPh2bpWgA"},
+	} {
+		sched := onePharmacySchedule(c.printed, "", c.phone)
+		pipeline.FillFromCatalog(sched, refs)
+		ph := sched.Days[0].Shifts[0].Pharmacies[0]
+		if ph.Name != c.name || ph.Address != c.address || ph.Phone != c.phone || ph.Google == nil || ph.Google.PlaceID != c.placeID {
+			t.Errorf("%s: got %s, %s, %s, google %+v", c.printed, ph.Name, ph.Address, ph.Phone, ph.Google)
+		}
+	}
+}
+
+// twoShopsOnePhone is a shop with an alias and another shop on its number. The
+// real catalog has no such pair, a future one may. The other shop is spelled
+// closer to the alias than the entry's own name is.
+func twoShopsOnePhone() []validate.Reference {
+	return []validate.Reference{
+		{Name: "Δαμανάκης Άννα", Address: "Μοάτσου 5", Phone: "2831054706"},
+		{Name: "Τσιομπίκας Γρηγόριος", Aliases: []string{"Δαμβακεράκης"}, Address: "Εμμ. Παχλά 33", Phone: "2831054706"},
+	}
+}
+
+func TestAliasDecidesBetweenEntriesSharingAPhone(t *testing.T) {
+	for _, printed := range []string{"ΔΑΜΒΑΚΕΡΑΚΗΣ", "ΔAMBAKEPAKHΣ"} {
+		sched := onePharmacySchedule(printed, "", "2831054706")
+		pipeline.FillFromCatalog(sched, twoShopsOnePhone())
+		if got := sched.Days[0].Shifts[0].Pharmacies[0].Name; got != "ΤΣΙΟΜΠΙΚΑΣ ΓΡΗΓΟΡΙΟΣ" {
+			t.Errorf("%s: name = %q, want the entry that has the alias", printed, got)
+		}
+		vals, warnings := pipeline.ValidateResult(onePharmacySchedule(printed, "", "2831054706"), twoShopsOnePhone())
+		if match := vals[0].Validation.CatalogMatch; match == nil || match.Name != "Τσιομπίκας Γρηγόριος" {
+			t.Errorf("%s: validated against %+v (warnings %v)", printed, match, warnings)
+		}
+	}
+}
+
+func TestJudgeSeesAliases(t *testing.T) {
+	var offered []string
+	judge := &fakeIdentityJudge{answer: func(g adjudicate.IdentityGroup) adjudicate.IdentityVerdict {
+		for _, c := range g.Candidates {
+			offered = append(offered, c.Name)
+		}
+		return adjudicate.IdentityVerdict{Choice: "c1", Confidence: 0.95, SamePharmacy: 0.9}
+	}}
+	sched := onePharmacySchedule("ΔΑΜΒΑΚΕΡΑΚΗΣ", "", "2831054706")
+	pipeline.FillFromCatalogJudged(context.Background(), sched, twoShopsOnePhone(), judge, adjudicate.IdentityConfig{})
+	if want := "Δαμανάκης Άννα|Τσιομπίκας Γρηγόριος / Δαμβακεράκης"; strings.Join(offered, "|") != want {
+		t.Errorf("candidates = %q, want %q", offered, want)
+	}
+	if got := sched.Days[0].Shifts[0].Pharmacies[0].Name; got != "ΤΣΙΟΜΠΙΚΑΣ ΓΡΗΓΟΡΙΟΣ" {
+		t.Errorf("name = %q, want the judged entry without its alias", got)
+	}
+}
+
+// Without a phone that leads to an entry the name alone decides what is shown.
+// Contact details are still never taken from the catalog then.
+func TestAliasWithoutACatalogPhoneShowsTheShop(t *testing.T) {
+	refs, err := validate.LoadReference(validate.ReferenceJSON)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct{ printed, want, match string }{
+		{"ΒΑΝΔΩΡΟΥ ΑΝΝΑ", "ΠΡΙΝΙΩΤΑΚΗΣ ΗΛΙΑΣ - ΠΑΝΑΓΙΩΤΗΣ", "Πρινιωτάκης Ηλίας - Παναγιώτης"},
+		{"ΔΑΜΒΑΚΕΡΑΚΗΣ", "ΤΣΙΟΜΠΙΚΑΣ ΓΡΗΓΟΡΙΟΣ", "Τσιομπίκας Γρηγόριος"},
+		{"ΠΕΡΙΣΤΕΡΑΚΗ ΤΕΡΕΖΑ", "ΜΠΡΟΚΑΛΑΚΗ ΖΑΧΑΡΕΝΙΑ", "Μπροκαλάκη Ζαχαρένια"},
+		{"ΒΑΡΟΥΧΑ ΑΝΑΓΝΩΣΤΑΚΗΣ", "ΚΑΛΑΦΑΤΑΚΗ ΕΛΕΝΗ - ΓΕΩΡΓΙΑ", "Καλαφατάκη Ελένη - Γεωργία"},
+		{"ΔAMBAKEPAKHΣ", "ΤΣΙΟΜΠΙΚΑΣ", ""}, // mixed script: the surname path shows the surname only
+		{"ΠΑΠΑΔΟΠΟΥΛΟΣ ΓΕΩΡΓΙΟΣ", "ΠΑΠΑΔΟΠΟΥΛΟΣ ΓΕΩΡΓΙΟΣ", ""},
+	} {
+		sched := onePharmacySchedule(c.printed, "ΜΟΑΤΣΟΥ 1", "")
+		pipeline.FillFromCatalog(sched, refs)
+		if ph := sched.Days[0].Shifts[0].Pharmacies[0]; ph.Name != c.want || ph.Address != "ΜΟΑΤΣΟΥ 1" || ph.Phone != "" {
+			t.Errorf("%s: got %q, %q, %q, want the name %q and nothing else changed", c.printed, ph.Name, ph.Address, ph.Phone, c.want)
+		}
+		vals, _ := pipeline.ValidateResult(sched, refs)
+		match := ""
+		if ref := vals[0].Validation.CatalogMatch; ref != nil {
+			match = ref.Name
+		}
+		if match != c.match {
+			t.Errorf("%s: catalog match %q, want %q", c.printed, match, c.match)
+		}
+	}
+}

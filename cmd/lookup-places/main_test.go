@@ -244,8 +244,8 @@ func TestLookupLeavesAConfirmedEntryAlone(t *testing.T) {
 	}
 }
 
-// Four catalog numbers belong to two entries each, perhaps one shop under an
-// old and a new owner. The phone cannot tell which one Google means.
+// The phone cannot tell which of two entries Google means. The catalog has no
+// such pair any more (expat#736), but a new one must not be guessed at.
 func TestLookupDoesNotGuessBetweenEntriesSharingAPhone(t *testing.T) {
 	f := newFixture(t, map[string]string{"+30 2831027264": place("a", "2831 027264", 35.3656, 24.4790, "OPERATIONAL")},
 		`{"name":"Βανδώρου Άννα","address":"Λ. Κουντουριώτου 81","phone":"2831027264","lat":35.3666,"lon":24.4794}`,
@@ -453,6 +453,29 @@ func TestApplyKeepsGoogleDetailsOnlyForTheSamePlace(t *testing.T) {
 		got := f.refs()["Κυμιωνή"]
 		if got.Google.PlaceID != "ChIJ-kymioni" || got.Google.Website != website || got.Lat != 35.3676784 {
 			t.Errorf("from %s: %+v, google %+v, want website %q", old, got, got.Google, website)
+		}
+	}
+}
+
+// -apply rewrites the whole catalog, not only the corrected entry.
+func TestApplyKeepsAliases(t *testing.T) {
+	f := newFixture(t, map[string]string{kymioniPhone: kymioniPlace},
+		strings.Replace(kymioniEntry, `"address"`, `"aliases":["Δεύτερο Όνομα"],"address"`, 1),
+		`{"name":"Αντωνίου","aliases":["Παλιό Όνομα"],"address":"Σπήλι","phone":"2832022150","lat":35.2165,"lon":24.5352}`)
+	f.lookup()
+	if err := f.run("-apply", f.proposalPath()); err != nil {
+		t.Fatal(err)
+	}
+	if got := f.refs()["Κυμιωνή"]; got.Lat != 35.3676784 {
+		t.Fatalf("the accepted place was not applied: %+v", got)
+	}
+	var written []struct{ Aliases []string }
+	if err := json.Unmarshal([]byte(readFile(t, catalogPaths(f.root)[0])), &written); err != nil {
+		t.Fatal(err)
+	}
+	for i, want := range []string{"Δεύτερο Όνομα", "Παλιό Όνομα"} {
+		if got := written[i].Aliases; len(got) != 1 || got[0] != want {
+			t.Errorf("entry %d: aliases = %q, want %q", i, got, want)
 		}
 	}
 }

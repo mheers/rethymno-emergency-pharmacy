@@ -44,15 +44,6 @@
     "lon": 24.782711
   },
   {
-    "name": "Βανδώρου Άννα",
-    "address": "Λ. Κουντουριώτου 81 Ρέθυμνο",
-    "phone": "2831027264",
-    "name_latin": "Vandorou Anna",
-    "address_latin": "L. KOUNTOURIOTOU 81 RETHYMNO",
-    "lat": 35.366696,
-    "lon": 24.479452
-  },
-  {
     "name": "Βαρδιάμπασης Κων/νος",
     "address": "Άγιος Ανδρέας",
     "phone": "2831031887",
@@ -64,15 +55,6 @@
       "place_id": "ChIJ4QTjN1NxmxQRWvOrml1vsh8",
       "google_maps_url": "https://maps.google.com/?cid=2284010408847864666\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
-  },
-  {
-    "name": "Βαρούχα - Αναγνωστάκης",
-    "address": "Δημητρακάκη 21",
-    "phone": "2831055212",
-    "name_latin": "Varoucha - Anagnostakis",
-    "address_latin": "DIMITRAKAKI 21",
-    "lat": 35.36406,
-    "lon": 24.473294
   },
   {
     "name": "Βουμβουράκη Αναστασία",
@@ -134,15 +116,6 @@
       "place_id": "ChIJPTyq3wh1mxQROhWYPEgpHsE",
       "google_maps_url": "https://maps.google.com/?cid=13915605288852395322\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
-  },
-  {
-    "name": "Δαμβακεράκης",
-    "address": "Λεωφ. Εμμανουήλ Παχλά 33, Ρέθυμνο 741 00",
-    "phone": "2831054706",
-    "name_latin": "Damvakerakis",
-    "address_latin": "LEOF. EMMANOUIL PACHLA 33, RETHYMNO 741 00",
-    "lat": 35.365933,
-    "lon": 24.499925
   },
   {
     "name": "Δανδουλάκη Σταυρούλα",
@@ -827,6 +800,9 @@
   },
   {
     "name": "Καλαφατάκη Ελένη - Γεωργία",
+    "aliases": [
+      "Βαρούχα - Αναγνωστάκης"
+    ],
     "address": "Δημητρακάκη 21",
     "phone": "2831055212",
     "name_latin": "Kalafataki Eleni - Georgia",
@@ -1540,6 +1516,9 @@
   },
   {
     "name": "Μπροκαλάκη Ζαχαρένια",
+    "aliases": [
+      "Περιστεράκη Τερέζα"
+    ],
     "address": "Κουμουνδούρου 2",
     "phone": "28310 25123",
     "name_latin": "Brokalaki Zacharenia",
@@ -2238,15 +2217,6 @@
     }
   },
   {
-    "name": "Περιστεράκη Τερέζα",
-    "address": "Κουμουνδούρου 2",
-    "phone": "2831025123",
-    "name_latin": "Peristeraki Tereza",
-    "address_latin": "KOUMOUNDOUROU 2",
-    "lat": 35.366687,
-    "lon": 24.470679
-  },
-  {
     "name": "Πετροπούλου Αγάπη",
     "address": "Γεράνι",
     "phone": "28310 33200",
@@ -2287,6 +2257,9 @@
   },
   {
     "name": "Πρινιωτάκης Ηλίας - Παναγιώτης",
+    "aliases": [
+      "Βανδώρου Άννα"
+    ],
     "address": "Λ. Κουντουριώτου 81",
     "phone": "28310 27264",
     "name_latin": "Priniotakis Ilias - Panagiotis",
@@ -3162,6 +3135,9 @@
   },
   {
     "name": "Τσιομπίκας Γρηγόριος",
+    "aliases": [
+      "Δαμβακεράκης"
+    ],
     "address": "Εμμ. Παχλά 33 Περιβόλια",
     "phone": "28310 54706",
     "name_latin": "Tsiobikas Grigorios",
