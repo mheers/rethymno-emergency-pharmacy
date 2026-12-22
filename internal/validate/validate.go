@@ -167,9 +167,9 @@ func NewValidator(refs []Reference) *Validator {
 }
 
 // FindName returns the entry with this name or alias, ignoring case, accents,
-// spaces, dashes and dots.
+// spaces, dashes, dots and the Latin look-alike letters OCR mixes in.
 func (v *Validator) FindName(name string) (Reference, bool) {
-	ref, ok := v.ByName[catalogNameKey(name)]
+	ref, ok := v.ByName[catalogNameKey(normalize.ToGreekUppercase(name))]
 	return ref, ok
 }
 
@@ -239,9 +239,14 @@ func (v *Validator) ValidatePharmacyWithReference(name, address, phone string, p
 			res.Discrepancy = fmt.Sprintf("name mismatch with catalog (%s vs %s)", name, ref.Name)
 		}
 	} else if phone == "" {
-		// The parser leaves an unreadable phone empty. Only the exact name
-		// counts then: similarity is too generous without a second signal.
-		if ref, ok := v.FindName(name); ok {
+		// The parser leaves an unreadable phone empty. Only the exact name or
+		// the caller's match counts then: similarity is too generous without a
+		// second signal.
+		ref, ok := v.FindName(name)
+		if preferred != nil {
+			ref, ok = *preferred, true
+		}
+		if ok {
 			res.CatalogMatch = &ref
 			res.Discrepancy = fmt.Sprintf("no readable phone for %s (catalog: %s %s)", name, ref.Name, ref.Phone)
 		}

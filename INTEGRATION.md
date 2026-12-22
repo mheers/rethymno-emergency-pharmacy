@@ -233,8 +233,8 @@ several pharmacies.
 
 `validations[].validation.catalog_match` is the matched catalog entry as in
 `GET /catalog` (§4.3), including its optional `aliases`. A sheet entry without a
-readable phone is matched by its exact name or alias only: it gets a
-`catalog_match` and a warning, while `phone`, `lat`/`lon` and `google` on the
+readable phone is matched by its name or alias only (exact, or a near-exact
+surname): it gets a `catalog_match` and a warning, while `phone`, `lat`/`lon` and `google` on the
 pharmacy stay empty.
 
 Consumers should treat `warnings` as actionable: a schedule with unresolved

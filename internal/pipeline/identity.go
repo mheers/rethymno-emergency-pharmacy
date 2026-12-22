@@ -22,7 +22,8 @@ type IdentityJudge interface {
 
 // CatalogFill is the outcome of a judged catalog fill. Picks records the
 // catalog entry used for every pharmacy whose phone number matched several
-// entries and was resolved by the judge or OCR surname, keyed by pharmacyKey; pass it to
+// entries and was resolved by the judge or OCR surname, or that has no readable
+// phone and was resolved by its name, keyed by pharmacyKey; pass it to
 // ValidateResultWithPicks so validation checks the same entry.
 type CatalogFill struct {
 	Filled   int
@@ -54,11 +55,17 @@ func FillFromCatalogJudged(ctx context.Context, sched *parse.Schedule, refs []va
 				if len(candidates) == 0 {
 					// Correct only the printed name, never import contact
 					// details from a catalog entry with a different phone.
-					if ref, ok := names.FindName(ph.Name); ok {
-						ph.Name = strings.ToUpper(normalize.NormalizeGreek(ref.Name))
-					} else if ref, ok := ocrSurname(ph.Name, refs); ok {
-						surname, _, _ := strings.Cut(ref.Name, " ")
-						ph.Name = strings.ToUpper(normalize.NormalizeGreek(surname))
+					ref, ok := names.FindName(ph.Name)
+					shown := ref.Name
+					if !ok {
+						ref, ok = ocrSurname(ph.Name, refs)
+						shown, _, _ = strings.Cut(ref.Name, " ")
+					}
+					if ok {
+						ph.Name = strings.ToUpper(normalize.NormalizeGreek(shown))
+						if ph.Phone == "" {
+							fill.Picks[pharmacyKey(ph.Phone, ph.Name)] = ref
+						}
 					}
 					continue
 				}

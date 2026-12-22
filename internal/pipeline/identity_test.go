@@ -294,15 +294,16 @@ func TestAliasWithoutACatalogPhoneShowsTheShop(t *testing.T) {
 		{"ΔΑΜΒΑΚΕΡΑΚΗΣ", "ΤΣΙΟΜΠΙΚΑΣ ΓΡΗΓΟΡΙΟΣ", "Τσιομπίκας Γρηγόριος"},
 		{"ΠΕΡΙΣΤΕΡΑΚΗ ΤΕΡΕΖΑ", "ΜΠΡΟΚΑΛΑΚΗ ΖΑΧΑΡΕΝΙΑ", "Μπροκαλάκη Ζαχαρένια"},
 		{"ΒΑΡΟΥΧΑ ΑΝΑΓΝΩΣΤΑΚΗΣ", "ΚΑΛΑΦΑΤΑΚΗ ΕΛΕΝΗ - ΓΕΩΡΓΙΑ", "Καλαφατάκη Ελένη - Γεωργία"},
-		{"ΔAMBAKEPAKHΣ", "ΤΣΙΟΜΠΙΚΑΣ", ""}, // mixed script: the surname path shows the surname only
+		{"BAPOYXA - ANAΓNΩΣTAKHΣ", "ΚΑΛΑΦΑΤΑΚΗ ΕΛΕΝΗ - ΓΕΩΡΓΙΑ", "Καλαφατάκη Ελένη - Γεωργία"}, // the mixed script OCR produces
+		{"AAMBAKEPAKHΣ", "ΤΣΙΟΜΠΙΚΑΣ", "Τσιομπίκας Γρηγόριος"},                                 // as read from the August 2026 sheets
 		{"ΠΑΠΑΔΟΠΟΥΛΟΣ ΓΕΩΡΓΙΟΣ", "ΠΑΠΑΔΟΠΟΥΛΟΣ ΓΕΩΡΓΙΟΣ", ""},
 	} {
 		sched := onePharmacySchedule(c.printed, "ΜΟΑΤΣΟΥ 1", "")
-		pipeline.FillFromCatalog(sched, refs)
+		fill := pipeline.FillFromCatalogJudged(context.Background(), sched, refs, nil, adjudicate.IdentityConfig{})
 		if ph := sched.Days[0].Shifts[0].Pharmacies[0]; ph.Name != c.want || ph.Address != "ΜΟΑΤΣΟΥ 1" || ph.Phone != "" {
 			t.Errorf("%s: got %q, %q, %q, want the name %q and nothing else changed", c.printed, ph.Name, ph.Address, ph.Phone, c.want)
 		}
-		vals, _ := pipeline.ValidateResult(sched, refs)
+		vals, _ := pipeline.ValidateResultWithPicks(sched, refs, fill.Picks)
 		match := ""
 		if ref := vals[0].Validation.CatalogMatch; ref != nil {
 			match = ref.Name
