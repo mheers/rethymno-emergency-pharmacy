@@ -139,7 +139,29 @@ func TestGoldenDecemberBands(t *testing.T) {
 			}
 		}
 	}
-	if strings.Contains(strings.Join(res.Warnings, " "), "usual 7") {
-		t.Error(res.Warnings)
+	// The sheet prints a phone the municipality does not list (expat#739).
+	found := false
+	for _, day := range res.Schedule.Days {
+		for _, shift := range day.Shifts {
+			for _, ph := range shift.Pharmacies {
+				if ph.Phone != "2831052984" {
+					continue
+				}
+				found = true
+				if date := day.Date.Format("02/01/2006"); date != "27/12/2026" || ph.Name != "ΚΑΤΣΙΜΠΡΑΚΗ ΚΑΛΛΙΟΠΗ" ||
+					ph.Address != "ΒΑΡΔΑ ΚΑΛΛΕΡΓΗ 1" || ph.AddressLat != "VARDA KALLERGI 1" {
+					t.Errorf("%s: got %s, %s, %s", date, ph.Name, ph.Address, ph.AddressLat)
+				}
+				if ph.Lat != 35.3666452 || ph.Lon != 24.477466699999997 || ph.Google == nil || ph.Google.PlaceID != "ChIJTeeJ2ux1mxQRd7DhGJRY2Z0" {
+					t.Errorf("Κατσιμπράκη: got position %v, %v, listing %+v", ph.Lat, ph.Lon, ph.Google)
+				}
+			}
+		}
+	}
+	if !found {
+		t.Error("2831052984 is not on the sheet")
+	}
+	if len(res.Warnings) != 0 {
+		t.Errorf("unexpected warnings: %v", res.Warnings)
 	}
 }

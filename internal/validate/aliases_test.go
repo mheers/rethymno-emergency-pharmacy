@@ -37,6 +37,26 @@ func TestSecondNameResolvesToTheShop(t *testing.T) {
 	}
 }
 
+// The duty sheet prints another number than the municipality lists. Both belong
+// to the shop, at the sheet's address (owner decision 2026-12-22, expat#739).
+func TestKatsimprakiResolvesByBothPhones(t *testing.T) {
+	v := NewValidator(loadCatalog(t))
+	for _, phone := range []string{"2831022414", "2831052984"} {
+		res := v.ValidatePharmacy("ΚΑΤΣΙΜΠΡΑΚΗ", "Β. ΚΑΛΛΕΡΓΗ 1", phone)
+		got := res.CatalogMatch
+		if got == nil || res.Discrepancy != "" {
+			t.Errorf("%s: resolved to %+v with discrepancy %q", phone, got, res.Discrepancy)
+			continue
+		}
+		if got.Name != "Κατσιμπράκη Καλλιόπη" || got.Address != "Βάρδα Καλλέργη 1" || got.AddressLat != "VARDA KALLERGI 1" {
+			t.Errorf("%s: got %s, %s, %s", phone, got.Name, got.Address, got.AddressLat)
+		}
+		if got.Lat != 35.3666452 || got.Lon != 24.477466699999997 || got.Google == nil || got.Google.PlaceID != "ChIJTeeJ2ux1mxQRd7DhGJRY2Z0" {
+			t.Errorf("%s: position or listing changed: %v, %v, %+v", phone, got.Lat, got.Lon, got.Google)
+		}
+	}
+}
+
 func TestUnknownNameIsNotMatched(t *testing.T) {
 	v := NewValidator(loadCatalog(t))
 	for name, phone := range map[string]string{
