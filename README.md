@@ -316,6 +316,8 @@ go run ./cmd/lookup-places -out /tmp/lookup
 # 2. Go through /tmp/lookup/review.md. For each entry that needs a decision, set
 #    "approved_place_id" in /tmp/lookup/proposal.json to the confirmed candidate,
 #    or leave it empty to keep the entry as it is.
+#    Never approve one place for two entries: the guide refuses a catalog in
+#    which a place ID occurs twice.
 
 # 3. Write the accepted and approved places to both catalog copies.
 go run ./cmd/lookup-places -apply /tmp/lookup/proposal.json

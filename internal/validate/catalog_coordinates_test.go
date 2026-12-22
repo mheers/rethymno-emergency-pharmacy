@@ -11,10 +11,24 @@ import (
 	"github.com/mheers/rethymno-emergency-pharmacy/internal/normalize"
 )
 
+const noUsableListing = "no usable Google listing on 2026-12-22"
+
 // withoutGoogleListing names the entries allowed to carry neither a Google
 // place ID nor a Maps URL, each with the reason the owner confirmed
 // (expat#735). A stale exception fails the test as well.
-var withoutGoogleListing = map[string]string{}
+var withoutGoogleListing = map[string]string{
+	"Αγγελάκης Παναγιώτης":    noUsableListing,
+	"Ατσαλή Μαριλένα":         noUsableListing,
+	"Γεωργουλάκη Κλειώ":       noUsableListing,
+	"Κάρταλης Νικόλαος":       noUsableListing,
+	"Μαγγανιώτης Σταμάτης":    noUsableListing,
+	"Χατζιδάκης Επαμεινώνδας": noUsableListing,
+
+	"Βανδώρου Άννα":          "shares the shop and Google listing of Πρινιωτάκης Ηλίας - Παναγιώτης",
+	"Βαρούχα - Αναγνωστάκης": "shares the shop and Google listing of Καλαφατάκη Ελένη - Γεωργία",
+	"Δαμβακεράκης":           "shares the shop and Google listing of Τσιομπίκας Γρηγόριος",
+	"Περιστεράκη Τερέζα":     "shares the shop and Google listing of Μπροκαλάκη Ζαχαρένια",
+}
 
 func loadCatalog(t *testing.T) []Reference {
 	t.Helper()
@@ -76,6 +90,20 @@ func TestReferenceEntriesHaveGoogleListing(t *testing.T) {
 		if !seen[name] {
 			t.Errorf("exception for %s, which is not in the catalog", name)
 		}
+	}
+}
+
+// The guide's importer refuses the whole catalog when a place ID occurs twice.
+func TestReferencePlaceIDsAreUnique(t *testing.T) {
+	owner := map[string]string{}
+	for _, ref := range loadCatalog(t) {
+		if ref.Google == nil || ref.Google.PlaceID == "" {
+			continue
+		}
+		if first, taken := owner[ref.Google.PlaceID]; taken {
+			t.Errorf("%s and %s both have the place ID %s", first, ref.Name, ref.Google.PlaceID)
+		}
+		owner[ref.Google.PlaceID] = ref.Name
 	}
 }
 

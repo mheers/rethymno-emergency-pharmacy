@@ -17,262 +17,8 @@
     "lat": 35.364818199999995,
     "lon": 24.4743957,
     "google": {
-      "place_id": "ChIJL2g93ad1mxQRz5kY3DGFFXk",
-      "formatted_address": "Zabeliou 19, Rethymno 741 32, Greece",
-      "phone_international": "+30 2831 026115",
-      "google_maps_url": "https://maps.google.com/?cid=8725026302292695503\u0026g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
-      "rating": 5,
-      "user_rating_count": 10,
-      "business_status": "OPERATIONAL",
-      "types": [
-        "pharmacy",
-        "point_of_interest",
-        "health",
-        "store",
-        "establishment"
-      ],
-      "opening_hours": {
-        "weekday_descriptions": [
-          "Monday: 9:00 AM – 3:00 PM",
-          "Tuesday: 9:00 AM – 3:00 PM, 6:00 – 9:00 PM",
-          "Wednesday: 9:00 AM – 3:00 PM",
-          "Thursday: 9:00 AM – 3:00 PM, 6:00 – 9:00 PM",
-          "Friday: 9:00 AM – 3:00 PM, 6:00 – 9:00 PM",
-          "Saturday: 9:00 AM – 3:00 PM",
-          "Sunday: Closed"
-        ],
-        "periods": [
-          {
-            "open": {
-              "day": 1,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 1,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 2,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 2,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 2,
-              "hour": 18,
-              "minute": 0
-            },
-            "close": {
-              "day": 2,
-              "hour": 21,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 3,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 3,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 4,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 4,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 4,
-              "hour": 18,
-              "minute": 0
-            },
-            "close": {
-              "day": 4,
-              "hour": 21,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 5,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 5,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 5,
-              "hour": 18,
-              "minute": 0
-            },
-            "close": {
-              "day": 5,
-              "hour": 21,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 6,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 6,
-              "hour": 15,
-              "minute": 0
-            }
-          }
-        ]
-      },
-      "current_opening_hours": {
-        "weekday_descriptions": [
-          "Monday: 9:00 AM – 3:00 PM",
-          "Tuesday: 9:00 AM – 3:00 PM, 6:00 – 9:00 PM",
-          "Wednesday: 9:00 AM – 3:00 PM",
-          "Thursday: 9:00 AM – 3:00 PM, 6:00 – 9:00 PM",
-          "Friday: 9:00 AM – 3:00 PM, 6:00 – 9:00 PM",
-          "Saturday: 9:00 AM – 3:00 PM",
-          "Sunday: Closed"
-        ],
-        "periods": [
-          {
-            "open": {
-              "day": 1,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 1,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 2,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 2,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 2,
-              "hour": 18,
-              "minute": 0
-            },
-            "close": {
-              "day": 2,
-              "hour": 21,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 3,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 3,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 4,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 4,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 4,
-              "hour": 18,
-              "minute": 0
-            },
-            "close": {
-              "day": 4,
-              "hour": 21,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 5,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 5,
-              "hour": 15,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 5,
-              "hour": 18,
-              "minute": 0
-            },
-            "close": {
-              "day": 5,
-              "hour": 21,
-              "minute": 0
-            }
-          },
-          {
-            "open": {
-              "day": 6,
-              "hour": 9,
-              "minute": 0
-            },
-            "close": {
-              "day": 6,
-              "hour": 15,
-              "minute": 0
-            }
-          }
-        ]
-      }
+      "place_id": "ChIJGzVUTFh1mxQR0DnZcA5gY7Y",
+      "google_maps_url": "https://maps.google.com/?cid=13142453752736332240\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
     }
   },
   {
@@ -281,8 +27,12 @@
     "phone": "2832022150",
     "name_latin": "Andoniou Andreas",
     "address_latin": "SPILI",
-    "lat": 35.216509,
-    "lon": 24.535276
+    "lat": 35.216273699999995,
+    "lon": 24.5351911,
+    "google": {
+      "place_id": "ChIJgSLyGqgSmxQRZYAldRbYLAg",
+      "google_maps_url": "https://maps.google.com/?cid=589083242244964453\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Ατσαλή Μαριλένα",
@@ -308,8 +58,12 @@
     "phone": "2831031887",
     "name_latin": "Vardiabasis Kon/nos",
     "address_latin": "AGIOS ANDREAS",
-    "lat": 35.317165,
-    "lon": 24.414397
+    "lat": 35.316698699999996,
+    "lon": 24.4109115,
+    "google": {
+      "place_id": "ChIJ4QTjN1NxmxQRWvOrml1vsh8",
+      "google_maps_url": "https://maps.google.com/?cid=2284010408847864666\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Βαρούχα - Αναγνωστάκης",
@@ -326,8 +80,12 @@
     "phone": "28310 22305",
     "name_latin": "Voumvouraki Anastasia",
     "address_latin": "TRANTALIDOU 15",
-    "lat": 35.367036,
-    "lon": 24.473523
+    "lat": 35.3647208,
+    "lon": 24.4726404,
+    "google": {
+      "place_id": "ChIJId-DHaZ1mxQRybHfAP_3Boc",
+      "google_maps_url": "https://maps.google.com/?cid=9729736719583916489\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Γαλερού Νίκη",
@@ -335,8 +93,12 @@
     "phone": "2831042111",
     "name_latin": "Galerou Niki",
     "address_latin": "ATSIPOPOULO",
-    "lat": 35.352195,
-    "lon": 24.434728
+    "lat": 35.3571838,
+    "lon": 24.4403243,
+    "google": {
+      "place_id": "ChIJd4sT7S10mxQR-LJF6j1DJvo",
+      "google_maps_url": "https://maps.google.com/?cid=18025168491799491320\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Γεωργουλάκη Κλειώ",
@@ -353,8 +115,12 @@
     "phone": "2832032336",
     "name_latin": "Goumenaki Konstandina",
     "address_latin": "PLAKIAS",
-    "lat": 35.190743,
-    "lon": 24.393859
+    "lat": 35.1907704,
+    "lon": 24.3938682,
+    "google": {
+      "place_id": "ChIJ84vwW-9umxQRm0hLw2xmR_8",
+      "google_maps_url": "https://maps.google.com/?cid=18394783820337072283\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Γύπαρη Ευδοξία",
@@ -362,8 +128,12 @@
     "phone": "28310 26453",
     "name_latin": "Gypari Evdoxia",
     "address_latin": "CHORTATZI 38",
-    "lat": 35.366696,
-    "lon": 24.479452
+    "lat": 35.3651491,
+    "lon": 24.4814941,
+    "google": {
+      "place_id": "ChIJPTyq3wh1mxQROhWYPEgpHsE",
+      "google_maps_url": "https://maps.google.com/?cid=13915605288852395322\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Δαμβακεράκης",
@@ -380,8 +150,12 @@
     "phone": "2831025888",
     "name_latin": "Dandoulaki Stavroula",
     "address_latin": "L. KOUNTOURIOTOU 62",
-    "lat": 35.367036,
-    "lon": 24.473523
+    "lat": 35.3663515,
+    "lon": 24.4768531,
+    "google": {
+      "place_id": "ChIJF24e0lR1mxQR921ykeVsqUs",
+      "google_maps_url": "https://maps.google.com/?cid=5452008557152202231\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Δασκαλάκη Αικατερίνη",
@@ -389,8 +163,12 @@
     "phone": "28310 22441",
     "name_latin": "Daskalaki Aikaterini",
     "address_latin": "G. KOURMOULI 3",
-    "lat": 35.360428,
-    "lon": 24.474393
+    "lat": 35.3636675,
+    "lon": 24.472611699999998,
+    "google": {
+      "place_id": "ChIJ7TQRlKh1mxQRwVlDCs7h4Lg",
+      "google_maps_url": "https://maps.google.com/?cid=13321895972813625793\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Δαφνομήλη Γεωργία",
@@ -423,8 +201,12 @@
     "phone": "2834320290",
     "name_latin": "Drakoulis Michail",
     "address_latin": "PERAMA",
-    "lat": 35.369105,
-    "lon": 24.700266
+    "lat": 35.3681135,
+    "lon": 24.7049029,
+    "google": {
+      "place_id": "ChIJMWKUbgCnmxQRsmqG23ussJ4",
+      "google_maps_url": "https://maps.google.com/?cid=11434829101857663666\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Δραμιτινού Γεωργία",
@@ -1010,8 +792,12 @@
     "phone": "28310 27730",
     "name_latin": "Zografos Stefanos",
     "address_latin": "IGOUMENOU GAVRIIL 26",
-    "lat": 35.366687,
-    "lon": 24.470679
+    "lat": 35.3666461,
+    "lon": 24.4705828,
+    "google": {
+      "place_id": "ChIJXbd9eaZ1mxQR6GqWK862-3Y",
+      "google_maps_url": "https://maps.google.com/?cid=8573647312240667368\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Θωμαδάκη Ιωάννα",
@@ -1019,8 +805,12 @@
     "phone": "2831028366",
     "name_latin": "Thomadaki Ioanna",
     "address_latin": "IGOUMENOU GAVRIIL 29 ENANTI DIMOTIKOU KIPOU",
-    "lat": 35.366687,
-    "lon": 24.470679
+    "lat": 35.3671149,
+    "lon": 24.4734832,
+    "google": {
+      "place_id": "ChIJOQSY26V1mxQRVZoCjK7aCes",
+      "google_maps_url": "https://maps.google.com/?cid=16936308316911606357\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Καββάλου Ελένη",
@@ -1028,8 +818,12 @@
     "phone": "28310 21115, 2831031661",
     "name_latin": "Kavvalou Eleni",
     "address_latin": "L. KOUNTOURIOTOU 159",
-    "lat": 35.366696,
-    "lon": 24.479452
+    "lat": 35.365155699999995,
+    "lon": 24.4831172,
+    "google": {
+      "place_id": "ChIJFYDY0A51mxQR2FI30DCyJGI",
+      "google_maps_url": "https://maps.google.com/?cid=7071973237599982296\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Καλαφατάκη Ελένη - Γεωργία",
@@ -1037,8 +831,12 @@
     "phone": "2831055212",
     "name_latin": "Kalafataki Eleni - Georgia",
     "address_latin": "DIMITRAKAKI 21",
-    "lat": 35.36406,
-    "lon": 24.473294
+    "lat": 35.364592,
+    "lon": 24.4733742,
+    "google": {
+      "place_id": "ChIJXTlmLKZ1mxQRQgZPh2bpWgA",
+      "google_maps_url": "https://maps.google.com/?cid=25589374469998146\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Καλλέργη Αγγελική",
@@ -1046,8 +844,12 @@
     "phone": "2834041190",
     "name_latin": "Kallergi Angeliki",
     "address_latin": "GARAZO",
-    "lat": 35.343967,
-    "lon": 24.787859
+    "lat": 35.343973999999996,
+    "lon": 24.7887086,
+    "google": {
+      "place_id": "ChIJL1xRtOupmxQRUoyJr-Pj658",
+      "google_maps_url": "https://maps.google.com/?cid=11523554638599654482\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Καλογεράκης Ιωάννης",
@@ -1336,8 +1138,12 @@
     "phone": "28310 24198",
     "name_latin": "Kaloeida - Vardiabasi Eleni",
     "address_latin": "DIMOKRATIAS 9 APENANTI APO TO DIAGNOSTIKO KENTRO EGKEFALOS",
-    "lat": 35.362448,
-    "lon": 24.478217
+    "lat": 35.365270599999995,
+    "lon": 24.47712,
+    "google": {
+      "place_id": "ChIJq70nJAh1mxQRIAnyXmpTdqw",
+      "google_maps_url": "https://maps.google.com/?cid=12427211938100021536\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Κάρταλης Νικόλαος",
@@ -1351,11 +1157,15 @@
   {
     "name": "Καρτσωνάκης Ματθαίος",
     "address": "Πλακιάς Σελλίων",
-    "phone": "283231666",
+    "phone": "2832031666",
     "name_latin": "Kartsonakis Matthaios",
     "address_latin": "PLAKIAS SELLION",
-    "lat": 35.190743,
-    "lon": 24.393859
+    "lat": 35.189906,
+    "lon": 24.396693799999998,
+    "google": {
+      "place_id": "ChIJASlu1e5umxQR4ugS6ys7WGU",
+      "google_maps_url": "https://maps.google.com/?cid=7302651855594776802\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Κατσιμπράκη Καλλιόπη",
@@ -1363,8 +1173,12 @@
     "phone": "28310 22414",
     "name_latin": "Katsibraki Kalliopi",
     "address_latin": "MOATSOU 5",
-    "lat": 35.365364,
-    "lon": 24.475863
+    "lat": 35.3666452,
+    "lon": 24.477466699999997,
+    "google": {
+      "place_id": "ChIJTeeJ2ux1mxQRd7DhGJRY2Z0",
+      "google_maps_url": "https://maps.google.com/?cid=11374219726996746359\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Κολέλης Κωνσταντίνος",
@@ -1372,8 +1186,12 @@
     "phone": "28310 50348",
     "name_latin": "Kolelis Konstandinos",
     "address_latin": "EMM. PORTALIOU 21",
-    "lat": 35.364753,
-    "lon": 24.488955
+    "lat": 35.3642535,
+    "lon": 24.485443699999998,
+    "google": {
+      "place_id": "ChIJ7T8uzgh1mxQRVj0zeFPCfdg",
+      "google_maps_url": "https://maps.google.com/?cid=15599838348035964246\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Κουδουναράκης Λεωνίδας",
@@ -1381,8 +1199,12 @@
     "phone": "2831050640",
     "name_latin": "Koudounarakis Leonidas",
     "address_latin": "MOATSOU 60",
-    "lat": 35.365364,
-    "lon": 24.475863
+    "lat": 35.3648942,
+    "lon": 24.477937299999997,
+    "google": {
+      "place_id": "ChIJEeJaPgh1mxQRveAOs8hug4w",
+      "google_maps_url": "https://maps.google.com/?cid=10125058195535618237\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Κούνουπας Ανδρέας",
@@ -1390,8 +1212,12 @@
     "phone": "28310 22420",
     "name_latin": "Kounoupas Andreas",
     "address_latin": "MANIOUDAKI 19",
-    "lat": 35.366696,
-    "lon": 24.479452
+    "lat": 35.3678496,
+    "lon": 24.4760642,
+    "google": {
+      "place_id": "ChIJL9lY5gl1mxQRJsRlFKVcWc0",
+      "google_maps_url": "https://maps.google.com/?cid=14796959914784048166\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Κυμιωνή",
@@ -1399,8 +1225,12 @@
     "phone": "2831052192",
     "name_latin": "Kymioni",
     "address_latin": "ETHN.ANTISTASEOS 26-28",
-    "lat": 35.368632,
-    "lon": 24.47485
+    "lat": 35.367678399999996,
+    "lon": 24.474445600000003,
+    "google": {
+      "place_id": "ChIJT2kJy4l1mxQRgtRQ-VV8pHY",
+      "google_maps_url": "https://maps.google.com/?cid=8549094701352932482\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Κυριακάκης Κυριάκος",
@@ -1408,8 +1238,12 @@
     "phone": "28310 71353",
     "name_latin": "Kyriakakis Kyriakos",
     "address_latin": "STAVROMENOS",
-    "lat": 35.347775,
-    "lon": 24.679178
+    "lat": 35.3840104,
+    "lon": 24.5942559,
+    "google": {
+      "place_id": "ChIJ3VSo3ZagmxQRSqgRqbATNx8",
+      "google_maps_url": "https://maps.google.com/?cid=2249288188366530634\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Μαγγανιώτης Σταμάτης",
@@ -1426,8 +1260,12 @@
     "phone": "2831031262",
     "name_latin": "Marakakis Ioannis",
     "address_latin": "PRINES",
-    "lat": 35.34487,
-    "lon": 24.425284
+    "lat": 35.344870199999995,
+    "lon": 24.425299799999998,
+    "google": {
+      "place_id": "ChIJc_QMGLp3mxQRg8HoMq_WveE",
+      "google_maps_url": "https://maps.google.com/?cid=16266393477093835139\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Μαστοράκη - Κεραμιανάκη",
@@ -1693,8 +1531,12 @@
     "phone": "2833041050",
     "name_latin": "Meronianaki Styliani",
     "address_latin": "FOURFOURAS",
-    "lat": 35.211804,
-    "lon": 24.713075
+    "lat": 35.215738099999996,
+    "lon": 24.7114376,
+    "google": {
+      "place_id": "ChIJrUpa2IAPmxQRzCkmfBEGBrA",
+      "google_maps_url": "https://maps.google.com/?cid=12683832072702667212\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Μπροκαλάκη Ζαχαρένια",
@@ -2298,8 +2140,12 @@
     "phone": "2834020331",
     "name_latin": "Xylouris Ioannis",
     "address_latin": "ANOGEIA",
-    "lat": 35.291188,
-    "lon": 24.883577
+    "lat": 35.2911195,
+    "lon": 24.8841382,
+    "google": {
+      "place_id": "ChIJ06aGcDkBmxQR7Z9nRnS6boc",
+      "google_maps_url": "https://maps.google.com/?cid=9758942451118612461\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Παγώνη Αλ. Ευγενία",
@@ -2307,8 +2153,12 @@
     "phone": "28310 24158",
     "name_latin": "Pagoni Al. Evgenia",
     "address_latin": "MOATSOU 33 RETHYMNO",
-    "lat": 35.365364,
-    "lon": 24.475863
+    "lat": 35.364923,
+    "lon": 24.476620099999998,
+    "google": {
+      "place_id": "ChIJsTlDi6d1mxQRHpzXjmqnRj8",
+      "google_maps_url": "https://maps.google.com/?cid=4559515748864072734\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Παναγάτου Φιλοθέη",
@@ -2316,8 +2166,12 @@
     "phone": "28310 23344",
     "name_latin": "Panagatou Filothei",
     "address_latin": "OPLARCHIGOU EMM.PACHLA 86 PLISION AV VASILOPOULOU ENANTI TROCHOU",
-    "lat": 35.366787,
-    "lon": 24.505213
+    "lat": 35.3668718,
+    "lon": 24.5025318,
+    "google": {
+      "place_id": "ChIJmTJ8vD91mxQRPBTK5NKdW1U",
+      "google_maps_url": "https://maps.google.com/?cid=6150683245211685948\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Παντερής Γεώργιος",
@@ -2325,8 +2179,12 @@
     "phone": "2834031232",
     "name_latin": "Panderis Georgios",
     "address_latin": "ANOGEIA MYLOPOTAMOU",
-    "lat": 35.291188,
-    "lon": 24.883577
+    "lat": 35.291125799999996,
+    "lon": 24.8813435,
+    "google": {
+      "place_id": "ChIJucvsTgABmxQR3vieGE3Yrcg",
+      "google_maps_url": "https://maps.google.com/?cid=14460451804193683678\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Παπαδάκης Μιχαήλ",
@@ -2334,8 +2192,12 @@
     "phone": "28310 71431",
     "name_latin": "Papadakis Michail",
     "address_latin": "ADELIANOS KAMPOS",
-    "lat": 35.372269,
-    "lon": 24.543773
+    "lat": 35.3721406,
+    "lon": 24.5427909,
+    "google": {
+      "place_id": "ChIJkcQgCqMKmxQRogvc9TcE3nc",
+      "google_maps_url": "https://maps.google.com/?cid=8637345773737741218\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Παπατζανή Μαρία",
@@ -2368,8 +2230,12 @@
     "phone": "2831028200",
     "name_latin": "Perandonaki Styliani",
     "address_latin": "ATSIPOPOULO",
-    "lat": 35.352195,
-    "lon": 24.434728
+    "lat": 35.362978999999996,
+    "lon": 24.4441424,
+    "google": {
+      "place_id": "ChIJy-30gsN1mxQRqts7cAqPC5k",
+      "google_maps_url": "https://maps.google.com/?cid=11028065387542207402\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Περιστεράκη Τερέζα",
@@ -2386,8 +2252,12 @@
     "phone": "28310 33200",
     "name_latin": "Petropoulou Agapi",
     "address_latin": "GERANI",
-    "lat": 35.359617,
-    "lon": 24.40574
+    "lat": 35.3519194,
+    "lon": 24.4000032,
+    "google": {
+      "place_id": "ChIJz3Xq0-t2mxQRPo6I-0MNrhw",
+      "google_maps_url": "https://maps.google.com/?cid=2066603864643636798\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Πετροπούλου Αντωνία",
@@ -2395,8 +2265,12 @@
     "phone": "2833022777",
     "name_latin": "Petropoulou Andonia",
     "address_latin": "AGIA FOTEINI",
-    "lat": 35.254241,
-    "lon": 24.634321
+    "lat": 35.253784599999996,
+    "lon": 24.633380000000002,
+    "google": {
+      "place_id": "ChIJiRqF_u4PmxQRsc4wdSuyG2k",
+      "google_maps_url": "https://maps.google.com/?cid=7573843098073091761\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Πολιουδάκη Αδαμαντία",
@@ -2404,8 +2278,12 @@
     "phone": "2834022701",
     "name_latin": "Polioudaki Adamandia",
     "address_latin": "PERAMA",
-    "lat": 35.370455,
-    "lon": 24.701577
+    "lat": 35.370392599999995,
+    "lon": 24.7018494,
+    "google": {
+      "place_id": "ChIJE2C1LcOnmxQRCMBnFN8hcH8",
+      "google_maps_url": "https://maps.google.com/?cid=9182876882212208648\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Πρινιωτάκης Ηλίας - Παναγιώτης",
@@ -2671,8 +2549,12 @@
     "phone": "2834051115",
     "name_latin": "Sarris Nikolaos",
     "address_latin": "PANORMO",
-    "lat": 35.417116,
-    "lon": 24.691875
+    "lat": 35.4172107,
+    "lon": 24.691908599999998,
+    "google": {
+      "place_id": "ChIJY8MWIhOmmxQR09bM-ZSpd9k",
+      "google_maps_url": "https://maps.google.com/?cid=15670179885770135251\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Σκαλίδης Ιωάννης",
@@ -2680,8 +2562,12 @@
     "phone": "2832020010",
     "name_latin": "Skalidis Ioannis",
     "address_latin": "KISSOU KAMPOS",
-    "lat": 35.187136,
-    "lon": 24.554377
+    "lat": 35.1879239,
+    "lon": 24.5541368,
+    "google": {
+      "place_id": "ChIJEcEslEETmxQRSsyVuErnCJY",
+      "google_maps_url": "https://maps.google.com/?cid=10811145213613296714\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Σπανδάγος Βασίλειος",
@@ -2689,8 +2575,12 @@
     "phone": "28310 21022",
     "name_latin": "Spandagos Vasileios",
     "address_latin": "IG. GAVRIIL \u0026 KRIARI 1",
-    "lat": 35.366687,
-    "lon": 24.470679
+    "lat": 35.366437999999995,
+    "lon": 24.4698465,
+    "google": {
+      "place_id": "ChIJIwcGw6V1mxQRkSA9MA0GG_k",
+      "google_maps_url": "https://maps.google.com/?cid=17949947393528897681\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Σπαντιδάκης Ιωσήφ",
@@ -2931,8 +2821,12 @@
     "phone": "2832091168",
     "name_latin": "Spyridaki Anastasia",
     "address_latin": "AGIA GALINI",
-    "lat": 35.096802,
-    "lon": 24.68702
+    "lat": 35.0967628,
+    "lon": 24.6870652,
+    "google": {
+      "place_id": "ChIJKSc3z3AZmxQRe_yNFgEqWWY",
+      "google_maps_url": "https://maps.google.com/?cid=7374972048957635707\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Στεφανάκη Ελένη",
@@ -2940,8 +2834,12 @@
     "phone": "28310 52474, 28310 53074",
     "name_latin": "Stefanaki Eleni",
     "address_latin": "TZANE MPOUNIALI 33 PETALADIKA",
-    "lat": 35.367036,
-    "lon": 24.473523
+    "lat": 35.367722500000006,
+    "lon": 24.473241899999998,
+    "google": {
+      "place_id": "ChIJVbcm-6Z1mxQRBss5sfCl7tQ",
+      "google_maps_url": "https://maps.google.com/?cid=15343383433681947398\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Στεφανάκη Μαρία",
@@ -2949,8 +2847,12 @@
     "phone": "2834022550",
     "name_latin": "Stefanaki Maria",
     "address_latin": "MARGARITES",
-    "lat": 35.33969,
-    "lon": 24.686815
+    "lat": 35.3699058,
+    "lon": 24.694315800000002,
+    "google": {
+      "place_id": "ChIJGeeEMsCnmxQRtN_bNHhKPDE",
+      "google_maps_url": "https://maps.google.com/?cid=3547792486604464052\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Στεφανάκη Όλγα",
@@ -3225,8 +3127,12 @@
     "phone": "28310 73044",
     "name_latin": "Stefanakis Emmanouil",
     "address_latin": "PIGI",
-    "lat": 35.359525,
-    "lon": 24.572411
+    "lat": 35.359550399999996,
+    "lon": 24.5723517,
+    "google": {
+      "place_id": "ChIJL-oYDGIKmxQRAk3E69X8OtA",
+      "google_maps_url": "https://maps.google.com/?cid=15004583104251972866\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Τζιμπλακάκη Γεωργία",
@@ -3234,8 +3140,12 @@
     "phone": "2834022290",
     "name_latin": "Tziblakaki Georgia",
     "address_latin": "PERAMA",
-    "lat": 35.370624,
-    "lon": 24.702996
+    "lat": 35.3706329,
+    "lon": 24.7030119,
+    "google": {
+      "place_id": "ChIJJ5RXZ3KnmxQRfjKNu_KNdKw",
+      "google_maps_url": "https://maps.google.com/?cid=12426713345490236030\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Τσαούλης Γεώργιος",
@@ -3243,8 +3153,12 @@
     "phone": "28310 25360, 28310 26828",
     "name_latin": "Tsaoulis Georgios",
     "address_latin": "MOATSOU 36 RETHYMNO",
-    "lat": 35.365364,
-    "lon": 24.475863
+    "lat": 35.3652416,
+    "lon": 24.4761949,
+    "google": {
+      "place_id": "ChIJa5FpIAh1mxQR-qnMxyYzfjk",
+      "google_maps_url": "https://maps.google.com/?cid=4142804948881287674\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Τσιομπίκας Γρηγόριος",
@@ -3252,8 +3166,12 @@
     "phone": "28310 54706",
     "name_latin": "Tsiobikas Grigorios",
     "address_latin": "EMM. PACHLA 33 PERIVOLIA",
-    "lat": 35.366816,
-    "lon": 24.502504
+    "lat": 35.3659083,
+    "lon": 24.499949299999997,
+    "google": {
+      "place_id": "ChIJj1jdmRV1mxQRMBPWHIUESOo",
+      "google_maps_url": "https://maps.google.com/?cid=16881748172959257392\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Φραγκιαδάκης Δημήτριος \u0026 Φραγκιαδάκη Ειρήνη ΟΕ",
@@ -3261,8 +3179,12 @@
     "phone": "28310 25813",
     "name_latin": "Fragkiadakis Dimitrios \u0026 Fragkiadaki Eirini Oe",
     "address_latin": "ASKOUTSI 2 RETHYMNO",
-    "lat": 35.366696,
-    "lon": 24.479452
+    "lat": 35.3648993,
+    "lon": 24.480545,
+    "google": {
+      "place_id": "ChIJ7T8uzgh1mxQRdWDOFZGwNTg",
+      "google_maps_url": "https://maps.google.com/?cid=4050337577072222325\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Χαλκιαδάκης Αντώνιος",
@@ -3270,8 +3192,12 @@
     "phone": "28310 61266",
     "name_latin": "Chalkiadakis Andonios",
     "address_latin": "EPISKOPI",
-    "lat": 35.329306,
-    "lon": 24.33603
+    "lat": 35.3290936,
+    "lon": 24.3356823,
+    "google": {
+      "place_id": "ChIJy-MECqdwmxQRkJFK9GaGaQY",
+      "google_maps_url": "https://maps.google.com/?cid=462048213525500304\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Χαρκιανάκης Νικόλαος",
@@ -3313,8 +3239,12 @@
     "phone": "2831026519",
     "name_latin": "Chatzidaki Angeliki",
     "address_latin": "TRANTALLIDOU 24",
-    "lat": 35.367036,
-    "lon": 24.473523
+    "lat": 35.3645734,
+    "lon": 24.471743099999998,
+    "google": {
+      "place_id": "ChIJyX0Hp6h1mxQRfvxtDWCLMkw",
+      "google_maps_url": "https://maps.google.com/?cid=5490604140376489086\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Χατζιδάκι Αργυρή",
@@ -3322,8 +3252,12 @@
     "phone": "28310 81081",
     "name_latin": "Chatzidaki Argyri",
     "address_latin": "ARGYROUPOLI",
-    "lat": 35.285366,
-    "lon": 24.33483
+    "lat": 35.292540599999995,
+    "lon": 24.3380781,
+    "google": {
+      "place_id": "ChIJoybaCXlwmxQRFq3KfdXrBN8",
+      "google_maps_url": "https://maps.google.com/?cid=16070228672535768342\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Χιωτάκη Χαρίστη",
@@ -3331,8 +3265,12 @@
     "phone": "28310 28305",
     "name_latin": "Chiotaki Charisti",
     "address_latin": "L. KOUNTOURIOTOU 17",
-    "lat": 35.366696,
-    "lon": 24.479452
+    "lat": 35.3663253,
+    "lon": 24.4762064,
+    "google": {
+      "place_id": "ChIJFWzcf6d1mxQR-VEsjtFE9hQ",
+      "google_maps_url": "https://maps.google.com/?cid=1510470391853502969\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Ψυχαράκη Ευρυδίκη",
@@ -3340,8 +3278,12 @@
     "phone": "2831032927",
     "name_latin": "Psycharaki Evrydiki",
     "address_latin": "ATSIPOPOULO",
-    "lat": 35.352195,
-    "lon": 24.434728
+    "lat": 35.352982499999996,
+    "lon": 24.4363252,
+    "google": {
+      "place_id": "ChIJm09jHCZ0mxQRq67wU_ZBDdw",
+      "google_maps_url": "https://maps.google.com/?cid=15856402389267426987\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   },
   {
     "name": "Ψυχαράκης Σωκράτης",
@@ -3349,7 +3291,11 @@
     "phone": "28310 74500",
     "name_latin": "Psycharakis Sokratis",
     "address_latin": "SFAKAKI",
-    "lat": 35.380327,
-    "lon": 24.582399
+    "lat": 35.3819217,
+    "lon": 24.5859687,
+    "google": {
+      "place_id": "ChIJH5GDepCgmxQR5b69WouVmAk",
+      "google_maps_url": "https://maps.google.com/?cid=691466968556748517\u0026g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    }
   }
 ]
