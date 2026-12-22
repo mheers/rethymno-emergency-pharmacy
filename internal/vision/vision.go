@@ -10,7 +10,6 @@ import (
 	"image"
 	"image/color"
 	"math"
-	"sort"
 
 	"gocv.io/x/gocv"
 )
@@ -53,10 +52,12 @@ type Geometry struct {
 
 // ProcessedSchedule is the result of the preprocessing stage.
 type ProcessedSchedule struct {
-	Original    gocv.Mat
-	Corrected   gocv.Mat // perspective-corrected and deskewed (== Original when no correction)
-	Geometry    Geometry
-	Columns     []Column
+	Original  gocv.Mat
+	Corrected gocv.Mat // perspective-corrected and deskewed (== Original when no correction)
+	Geometry  Geometry
+	Columns   []Column
+	// BandEnds splits aligned, full-height OCR crops into day cells.
+	BandEnds    []int
 	DebugImages map[string]gocv.Mat
 }
 
@@ -172,8 +173,8 @@ func (p *Processor) Process(img gocv.Mat) (*ProcessedSchedule, error) {
 
 	// 3. Grid detection + column segmentation.
 	if p.Config.DetectColumns {
-		grid := p.detectGrid(work)
-		cols := p.segmentColumns(work, grid)
+		cols, ends := p.segmentBands(work)
+		s.BandEnds = ends
 		for i := range cols {
 			col := &cols[i]
 			col.Image = p.buildTextVariant(work, col.Rect, i, s.DebugImages)
@@ -443,79 +444,75 @@ func projectionScore(bw gocv.Mat) float64 {
 	return variance / float64(rows)
 }
 
-// GridLines holds detected line positions (in pixels) and the table extent.
-type GridLines struct {
-	VerticalX   []int
-	HorizontalY []int
-	Rect        image.Rectangle
-}
-
-// detectGrid finds horizontal and vertical grid lines via morphology.
-func (p *Processor) detectGrid(img gocv.Mat) GridLines {
+func (p *Processor) segmentBands(img gocv.Mat) ([]Column, []int) {
+	rect := p.documentRect(img)
 	bw := p.binaryInverted(img)
 	defer bw.Close()
-	h, w := bw.Rows(), bw.Cols()
-
-	minLen := int(float64(w) * p.Config.GridLineMinLen)
-	horizKernel := gocv.GetStructuringElement(gocv.MorphRect, image.Pt(minLen, 1))
-	vertKernel := gocv.GetStructuringElement(gocv.MorphRect, image.Pt(1, minLen))
-	defer horizKernel.Close()
-	defer vertKernel.Close()
-
-	horiz := gocv.NewMat()
-	vert := gocv.NewMat()
-	gocv.MorphologyEx(bw, &horiz, gocv.MorphOpen, horizKernel)
-	gocv.MorphologyEx(bw, &vert, gocv.MorphOpen, vertKernel)
-	defer horiz.Close()
-	defer vert.Close()
-
-	grid := GridLines{
-		VerticalX:   linePositions(vert, w, h, true),
-		HorizontalY: linePositions(horiz, w, h, false),
+	// A closely spaced pair of rules separates successive header rows.
+	ys := linePositions(bw, false, float64(rect.Dx())*p.Config.GridLineMinLen)
+	var ends []int
+	start := rect.Min.Y
+	for i, y := range ys {
+		if i > 0 && y-ys[i-1] < 30 && ys[i-1]-start > 50 && rect.Max.Y-y > 50 {
+			start = (y + ys[i-1]) / 2
+			ends = append(ends, start)
+		}
 	}
-	grid.Rect = p.documentRect(img)
-
-	// refine: keep lines inside the content rect, drop duplicates
-	grid.VerticalX = filterLines(grid.VerticalX, grid.Rect.Min.X, grid.Rect.Max.X)
-	grid.HorizontalY = filterLines(grid.HorizontalY, grid.Rect.Min.Y, grid.Rect.Max.Y)
-	return grid
+	ends = append(ends, rect.Max.Y)
+	// Preserve the original OCR batches (and column-major order) when
+	// every band agrees with the proportional crops to within the padding.
+	legacy := p.segmentColumns(img, rect, nil)
+	aligned := true
+	var cols []Column
+	for _, end := range ends {
+		rect.Max.Y = end
+		band := bw.RowRange(rect.Min.Y, end)
+		xs := linePositions(band, true, float64(band.Rows())*p.Config.GridLineMinLen)
+		band.Close()
+		if len(xs) != len(legacy)+1 {
+			aligned = false
+		} else {
+			for i, x := range xs {
+				expected := rect.Max.X
+				if i < len(legacy) {
+					expected = legacy[i].X0
+				}
+				if x < expected-2 || x > expected+2 {
+					aligned = false
+				}
+			}
+		}
+		cols = append(cols, p.segmentColumns(img, rect, xs)...)
+		rect.Min.Y = end
+	}
+	if aligned {
+		return legacy, ends
+	}
+	for i := range cols {
+		cols[i].Index = i
+	}
+	return cols, nil
 }
 
 // linePositions finds 1px-thick line positions by counting dark pixels per
 // row/column and clustering contiguous runs that span most of the axis.
-func linePositions(bw gocv.Mat, w, h int, vertical bool) []int {
+func linePositions(bw gocv.Mat, vertical bool, threshold float64) []int {
+	w, h := bw.Cols(), bw.Rows()
 	pixels := bw.ToBytes()
-	length := h
+	length, span, step := h, w, 1
 	if vertical {
-		length = w
+		length, span, step = w, h, w
 	}
-	threshold := float64(length) * 0.55
 	pos := make([]int, 0, 16)
 	for i := 0; i < length; i++ {
-		var cnt int
+		offset := i * w
 		if vertical {
-			for y := 0; y < h; y++ {
-				value := byte(0)
-				if len(pixels) >= w*h {
-					value = pixels[y*w+i]
-				} else {
-					value = bw.GetUCharAt(y, i)
-				}
-				if value > 0 {
-					cnt++
-				}
-			}
-		} else {
-			for x := 0; x < w; x++ {
-				value := byte(0)
-				if len(pixels) >= w*h {
-					value = pixels[i*w+x]
-				} else {
-					value = bw.GetUCharAt(i, x)
-				}
-				if value > 0 {
-					cnt++
-				}
+			offset = i
+		}
+		cnt := 0
+		for j := 0; j < span; j++ {
+			if pixels[offset+j*step] > 0 {
+				cnt++
 			}
 		}
 		if float64(cnt) >= threshold {
@@ -544,65 +541,33 @@ func clusterPositions(runs []int) []int {
 	return out
 }
 
-// filterLines drops lines outside the content rect and merges close pairs.
-func filterLines(lines []int, min, max int) []int {
-	if len(lines) == 0 {
-		return nil
-	}
-	sort.Ints(lines)
-	var out []int
-	for _, l := range lines {
-		if l < min+5 || l > max-5 {
-			continue
-		}
-		if len(out) > 0 && l-out[len(out)-1] < 30 {
-			// merge nearly-coincident lines (e.g. thick borders)
-			out[len(out)-1] = (out[len(out)-1] + l) / 2
-			continue
-		}
-		out = append(out, l)
-	}
-	return out
-}
-
 // segmentColumns derives column boundaries from the vertical grid lines and
 // returns column crops. Falls back to a proportional grid when detection
 // yields too few columns.
-func (p *Processor) segmentColumns(img gocv.Mat, grid GridLines) []Column {
+func (p *Processor) segmentColumns(img gocv.Mat, rect image.Rectangle, xs []int) []Column {
 	var cols []Column
-	xs := grid.VerticalX
 	if len(xs) >= 3 {
-		// outer pair = table border, inner lines = separators
-		x0, x1 := xs[0], xs[len(xs)-1]
-		borders := xs[1 : len(xs)-1]
-		if len(borders) >= 2 {
-			lefts := append([]int{x0}, borders...)
-			rights := append(borders, x1)
-			for i := 0; i < len(lefts); i++ {
-				pad := 2
-				cols = append(cols, p.makeColumn(img, i, lefts[i]+pad, rights[i]-pad, grid.Rect))
-			}
+		for i, x := range xs[1:] {
+			cols = append(cols, p.makeColumn(img, i, xs[i]+2, x-2, rect))
 		}
+		return cols
 	}
-	if len(cols) < 2 {
-		// proportional fallback across the document rect
-		rect := grid.Rect
-		if rect.Dx() < 50 || rect.Dy() < 50 {
-			rect = image.Rect(0, 0, img.Cols(), img.Rows())
+	// proportional fallback across the document rect
+	if rect.Dx() < 50 || rect.Dy() < 50 {
+		rect = image.Rect(0, 0, img.Cols(), img.Rows())
+	}
+	n := 4
+	if rect.Dx() < 1000 {
+		n = 3
+	}
+	colW := rect.Dx() / n
+	for i := 0; i < n; i++ {
+		x0 := rect.Min.X + i*colW
+		x1 := x0 + colW
+		if i == n-1 {
+			x1 = rect.Max.X
 		}
-		n := 4
-		if rect.Dx() < 1000 {
-			n = 3
-		}
-		colW := rect.Dx() / n
-		for i := 0; i < n; i++ {
-			x0 := rect.Min.X + i*colW
-			x1 := x0 + colW
-			if i == n-1 {
-				x1 = rect.Max.X
-			}
-			cols = append(cols, p.makeColumn(img, i, x0, x1, grid.Rect))
-		}
+		cols = append(cols, p.makeColumn(img, i, x0, x1, rect))
 	}
 	return cols
 }

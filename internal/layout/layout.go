@@ -25,10 +25,10 @@ type Line struct {
 
 // DayBlock groups all lines of one day inside a column.
 type DayBlock struct {
-	HeaderLines []Line // day name / date lines at the top of the day
-	Date        time.Time // canonical date parsed from the header, zero when not found
-	DayName     string    // expected Greek day name derived from Date
-	Lines       []Line
+	HeaderLines  []Line    // day name / date lines at the top of the day
+	Date         time.Time // canonical date parsed from the header, zero when not found
+	DayName      string    // expected Greek day name derived from Date
+	Lines        []Line
 	ShiftMarkers []ShiftMarker
 }
 
@@ -48,15 +48,15 @@ type ColumnLayout struct {
 
 // Document is the reconstructed table.
 type Document struct {
-	TitleLines []Line
+	TitleLines  []Line
 	FooterLines []Line
-	Columns    []ColumnLayout
-	AllLines   []Line
+	Columns     []ColumnLayout
+	AllLines    []Line
 }
 
 var (
-	dateRe   = regexp.MustCompile(`^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$`)
-	timeRe   = regexp.MustCompile(`^(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})$`)
+	dateRe    = regexp.MustCompile(`^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$`)
+	timeRe    = regexp.MustCompile(`^(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})$`)
 	timeAnyRe = regexp.MustCompile(`(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})`)
 )
 
@@ -95,7 +95,6 @@ func parseDate(s string) (d, m, y int, ok bool) {
 	if mm == nil {
 		return 0, 0, 0, false
 	}
-	ok = true
 	for i, v := range mm[1:] {
 		n := 0
 		for _, c := range v {
@@ -110,7 +109,9 @@ func parseDate(s string) (d, m, y int, ok bool) {
 			y = n
 		}
 	}
-	return
+	// time.Date normalizes OCR errors like 32/12 into a different month.
+	date := time.Date(y, time.Month(m), d, 0, 0, 0, 0, time.UTC)
+	return d, m, y, date.Day() == d && int(date.Month()) == m
 }
 
 // parseTime extracts (from, to) from a time marker line.
@@ -170,7 +171,7 @@ func Reconstruct(columns []ColumnRect, lines []Line) Document {
 		}
 		assigned := false
 		for i, c := range columns {
-			if cx >= c.Rect.Min.X-8 && cx <= c.Rect.Max.X+8 {
+			if cy >= c.Rect.Min.Y && cy < c.Rect.Max.Y && cx >= c.Rect.Min.X-8 && cx <= c.Rect.Max.X+8 {
 				colLines[i] = append(colLines[i], l)
 				assigned = true
 				break
@@ -180,6 +181,9 @@ func Reconstruct(columns []ColumnRect, lines []Line) Document {
 			// fall back to nearest column
 			best, bestDist := -1, 1<<30
 			for i, c := range columns {
+				if cy < c.Rect.Min.Y || cy >= c.Rect.Max.Y {
+					continue
+				}
 				dist := abs(cx-c.Rect.Min.X) + abs(cx-c.Rect.Max.X)
 				if dist < bestDist {
 					bestDist = dist
